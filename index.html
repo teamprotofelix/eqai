@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>심사품질 AI센터 | Examination Quality AI</title>
-    <meta name="description" content="특허·상표·디자인 심사품질 진단을 위한 근거 기반 Agentic AI와 Ambient AI 업무 내재화 비전을 소개하는 허브. 서비스 바로가기, 이용 가이드, Hybrid Retrieval·Agentic Orchestration·평가(HITL) 기반 EQAI.">
+    <meta name="description" content="특허·상표·디자인 심사품질 진단을 위한 Ambient AI 업무 내재형 심사품질진단 운영 방식과 근거 기반 AI 서비스를 제공하는 허브. 서비스 바로가기, 이용 가이드, Hybrid Retrieval·Agentic Orchestration·평가(HITL) 기반 EQAI.">
     <meta name="theme-color" content="#0a0a23">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="심사품질 AI센터 | Examination Quality AI">
-    <meta property="og:description" content="심사품질 진단의 객관성·정확성·일관성을 위한 근거 기반 Agentic AI 센터 — 검색·검증·인용·거절">
+    <meta property="og:description" content="심사품질 진단의 객관성·정확성·일관성을 위한 Ambient AI 기반 업무 내재형 심사품질진단 — AI 선행진단·진단관 검수">
     <meta property="og:image" content="https://eqai.moip.ai.kr/QAlogo.jpg">
     <meta property="og:url" content="https://eqai.moip.ai.kr/quality.html">
     <meta name="twitter:card" content="summary_large_image">
@@ -1252,104 +1252,9 @@
         </div>
 
         <div class="accordion" id="techAccordion">
-            <div class="acc-item is-open">
-                <button type="button" class="acc-btn" aria-expanded="true">
-                    <span><span class="i18n-block-ko">서비스 목적</span><span class="i18n-block-en">Purpose</span><span class="i18n-block-ja">サービスの目的</span></span>
-                    <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
-                </button>
-                <div class="acc-panel">
-                    <p class="i18n-block-ko">
-                        심사품질 진단관의 업무 효율을 높이고, 특허·상표·디자인 분야 심사품질 진단의
-                        <strong>객관성·정확성·일관성</strong>을 강화하기 위한 전용 AI 센터를 제공합니다.
-                    </p>
-                    <p class="i18n-block-en">
-                        We provide a dedicated AI center to raise examiner efficiency and strengthen
-                        <strong>objectivity, accuracy, and consistency</strong> in IP examination quality.
-                    </p>
-                    <p class="i18n-block-ja">
-                        審査品質診断官の業務効率を高め、特許・商標・意匠分野の審査品質診断の
-                        <strong>客観性・正確性・一貫性</strong>を強化する専用AIセンターを提供します。
-                    </p>
-                </div>
-            </div>
-
-            <div class="acc-item">
-                <button type="button" class="acc-btn" aria-expanded="false">
-                    <span><span class="i18n-block-ko">개발 배경 & 접근 방식</span><span class="i18n-block-en">Background & approach</span><span class="i18n-block-ja">開発背景とアプローチ</span></span>
-                    <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
-                </button>
-                <div class="acc-panel">
-                    <p class="i18n-block-ko">
-                        <strong>과제</strong> — 판례·심사기준·진단사례·청구범위 등 이질적 자료를 종합해야 하며,
-                        일반 LLM은 도메인 지식 부족·확증 편향·환각·미세 뉘앙스 오해·<strong>근거 없는 단정</strong>에 취약합니다.
-                    </p>
-                    <p class="i18n-block-en">
-                        <strong>Challenge</strong> — we must synthesize heterogeneous sources (case law, guidelines, diagnosis records, claims),
-                        while generic LLMs are prone to domain gaps, confirmation bias, hallucination, and <strong>unsupported assertions</strong>.
-                    </p>
-                    <p class="i18n-block-ja">
-                        <strong>課題</strong> — 判例・審査基準・診断事例・請求の範囲など異質な資料を総合する必要があり、
-                        一般的なLLMはドメイン知識不足・確証バイアス・幻覚・細かいニュアンスの誤解・<strong>根拠のない断定</strong>に弱いです。
-                    </p>
-                    <p class="i18n-block-ko" style="margin-top:0.6rem"><strong>EQAI 접근 (2026)</strong></p>
-                    <p class="i18n-block-en" style="margin-top:0.6rem"><strong>The EQAI approach (2026)</strong></p>
-                    <p class="i18n-block-ja" style="margin-top:0.6rem"><strong>EQAIのアプローチ（2026）</strong></p>
-                    <ol class="approach-list">
-                        <li class="i18n-block-ko"><strong>Hybrid Retrieval</strong> — 키워드(FTS) + 벡터 + 지식그래프/계층 검색을 결합한 고정밀 검색</li>
-                        <li class="i18n-block-en"><strong>Hybrid Retrieval</strong> — keyword (FTS) + vector + graph/hierarchical retrieval</li>
-                        <li class="i18n-block-ja"><strong>Hybrid Retrieval</strong> — キーワード(FTS)+ベクトル+知識グラフ/階層検索を組み合わせた高精度検索</li>
-                        <li class="i18n-block-ko"><strong>Agentic 워크플로</strong> — 질의 분해 → 검색 → 근거 검증 → 논리 점검 → 초안 → (필요 시) 재검색</li>
-                        <li class="i18n-block-en"><strong>Agentic workflow</strong> — query decomposition → retrieval → evidence check → logic review → draft → re-retrieval as needed</li>
-                        <li class="i18n-block-ja"><strong>Agenticワークフロー</strong> — クエリ分解 → 検索 → 根拠検証 → 論理チェック → 草案 → （必要に応じて）再検索</li>
-                        <li class="i18n-block-ko"><strong>규칙·심볼릭 가드레일</strong> — 법·심사기준 위반과 필수 체크리스트 누락을 차단</li>
-                        <li class="i18n-block-en"><strong>Rule &amp; symbolic guardrails</strong> — block violations of law/guidelines and missed checklists</li>
-                        <li class="i18n-block-ja"><strong>ルール・記号的ガードレール</strong> — 法令・審査基準違反と必須チェックリスト漏れを防止</li>
-                        <li class="i18n-block-ko"><strong>인용 우선 응답</strong> — 주장마다 조항·판례·사례 ID를 연결하고 링크·스냅샷을 검증</li>
-                        <li class="i18n-block-en"><strong>Citation-first answers</strong> — every claim links to article/case IDs with verified links &amp; snapshots</li>
-                        <li class="i18n-block-ja"><strong>引用優先の回答</strong> — 主張ごとに条文・判例・事例IDを紐付け、リンク・スナップショットを検証</li>
-                        <li class="i18n-block-ko"><strong>Human-in-the-Loop</strong> — 낮은 신뢰도·충돌 근거·고위험 판단은 진단관 검토로</li>
-                        <li class="i18n-block-en"><strong>Human-in-the-Loop</strong> — low confidence, conflicting evidence, or high-risk calls go to human review</li>
-                        <li class="i18n-block-ja"><strong>Human-in-the-Loop</strong> — 低い信頼度・根拠の衝突・高リスク判断は診断官のレビューへ</li>
-                        <li class="i18n-block-ko"><strong>지속 평가 (LLMOps)</strong> — 오프라인 골든셋 + 온라인 지표로 회귀 방지</li>
-                        <li class="i18n-block-en"><strong>Continuous evaluation (LLMOps)</strong> — offline golden sets + online metrics prevent regressions</li>
-                        <li class="i18n-block-ja"><strong>継続的評価（LLMOps）</strong> — オフラインのゴールデンセット+オンライン指標で回帰を防止</li>
-                    </ol>
-                </div>
-            </div>
-
-            <div class="acc-item">
-                <button type="button" class="acc-btn" aria-expanded="false">
-                    <span><span class="i18n-block-ko">에이전트 역할 맵</span><span class="i18n-block-en">Agent roles</span><span class="i18n-block-ja">エージェントの役割マップ</span></span>
-                    <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
-                </button>
-                <div class="acc-panel">
-                    <p class="i18n-block-ko">
-                        13종 에이전트가 역할을 나눠 한 건의 답변을 함께 만듭니다. 누가 무엇을 검색·검증·작성했는지
-                        로그로 추적하며, <strong>검증을 통과하지 못하거나 근거를 찾지 못하면 추측하지 않고
-                        “근거 없음”으로 답하거나 진단관 검토로 넘깁니다.</strong>
-                    </p>
-                    <p class="i18n-block-en">
-                        Thirteen agents divide roles to build each answer together. Who searched, verified, and drafted is logged —
-                        and <strong>anything that fails verification or lacks evidence is not guessed at:
-                        we answer “no basis” or escalate to human review.</strong>
-                    </p>
-                    <p class="i18n-block-ja">
-                        13種のエージェントが役割を分担して一つの回答を共同で作ります。誰が何を検索・検証・作成したかを
-                        ログで追跡し、<strong>検証を通過できない、または根拠が見つからない場合は推測せず
-                        「根拠なし」と答えるか、診断官のレビューに回します。</strong>
-                    </p>
-                    <div class="pipeline" aria-label="Agent pipeline">
-                        <span class="node">Researcher</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                        <span class="node">Auditor</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                        <span class="node">Adjudicator</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                        <span class="node"><span class="i18n-block-ko">인용 · 거절 정책</span><span class="i18n-block-en">Cite or abstain</span><span class="i18n-block-ja">引用・拒否ポリシー</span></span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                        <span class="node hitl">HITL</span>
-                    </div>
-                    <div class="agent-roles">
+<div class="acc-item is-open"><button type="button" class="acc-btn" aria-expanded="true"><span><span class="i18n-block-ko">서비스 목적</span><span class="i18n-block-en">Purpose</span><span class="i18n-block-ja">サービスの目的</span></span><i class="fas fa-chevron-down chev" aria-hidden="true"></i></button><div class="acc-panel"><p><span class="i18n-block-ko">EQAI는 특허·상표·디자인 심사품질 관련 서비스를 제공하는 AI센터입니다. 반복적인 자료 확인과 분석 부담을 줄이고, 진단관이 전문적 판단에 집중하도록 지원합니다.</span><span class="i18n-block-en">EQAI brings together AI services for patent, trademark and design examination quality, reducing routine analysis so officers can focus on professional judgment.</span><span class="i18n-block-ja">EQAIは特許・商標・意匠の審査品質関連AIサービスを提供し、反復的な資料確認・分析の負担を軽減して専門的判断を支援します。</span></p><p><span class="i18n-block-ko">심사품질진단에는 이미 <strong>Ambient AI (Zero-Prompt AI)</strong>가 적용되어 있습니다. 진단대상 배정 후 AI가 진단번호를 자동 인식하여 선행 진단하고, 그 결과가 진단시스템의 진단목록에 자동 탑재됩니다. 진단관은 평소의 업무화면에서 결과를 검수·수정·확정합니다.</span><span class="i18n-block-en"><strong>Ambient AI (Zero-Prompt AI)</strong> is already in use in examination-quality diagnosis. After assignment, AI recognizes the diagnosis ID, performs pre-diagnosis, and embeds the result in the diagnosis worklist. Officers review, revise and confirm it in their regular workspace.</span><span class="i18n-block-ja">審査品質診断ではすでに<strong>Ambient AI（Zero-Prompt AI）</strong>を運用しています。対象割当後、AIが診断番号を自動認識して先行診断し、結果を診断システムの一覧に自動反映します。診断官は通常の業務画面で確認・修正・確定します。</span></p><p><span class="i18n-block-ko">개별 호출형 AI 서비스도 필요에 따라 계속 활용할 수 있습니다.</span><span class="i18n-block-en">On-demand AI services remain available when needed.</span><span class="i18n-block-ja">必要に応じて個別呼出し型AIサービスも利用できます。</span></p></div></div>
+<div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><span><span class="i18n-block-ko">개발 배경 &amp; 접근 방식</span><span class="i18n-block-en">Background &amp; approach</span><span class="i18n-block-ja">開発背景とアプローチ</span></span><i class="fas fa-chevron-down chev" aria-hidden="true"></i></button><div class="acc-panel"><p><span class="i18n-block-ko">생성형 AI는 질문에 답하고, Agentic AI는 지시받은 업무를 계획·수행합니다. 그러나 진단관이 매 건 AI를 호출하고 결과를 옮겨야 한다면 업무 부담이 남습니다. EQAI는 이 문제를 해결하기 위해 AI를 기존 진단 흐름에 내재화했습니다.</span><span class="i18n-block-en">Generative AI answers questions; agentic AI plans and executes delegated tasks. Repeated invocation and manual transfer still burden officers. EQAI addresses this by embedding AI into the existing diagnosis workflow.</span><span class="i18n-block-ja">生成AIは質問に答え、Agentic AIは指示された業務を計画・実行します。しかし案件ごとの呼出しと結果転記は負担です。EQAIは既存の診断業務にAIを組み込みました。</span></p><p><span class="i18n-block-ko"><strong>Ambient AI는 업무 운영 방식, Agentic AI는 이를 뒷받침하는 실행 기술입니다.</strong> Zero-Prompt는 진단관의 개별 지시가 없다는 뜻이며, 진단규칙이나 사전 설정이 없다는 뜻이 아닙니다.</span><span class="i18n-block-en"><strong>Ambient AI is the operating model; agentic AI is an enabling execution technology.</strong> Zero-Prompt means no per-case officer instruction, not an absence of rules or configuration.</span><span class="i18n-block-ja"><strong>Ambient AIは業務運用方式、Agentic AIはそれを支える実行技術です。</strong> Zero-Promptは診断官の個別指示が不要という意味で、ルールや事前設定がないという意味ではありません。</span></p><ul class="effect-list"><li><span class="i18n-block-ko"><strong>업무 내재화</strong> — 진단대상 배정, 번호 인식, 선행진단, 결과 자동 탑재, 인간 검수로 이어지는 운영 흐름</span><span class="i18n-block-en"><strong>Embedded workflow</strong> — assignment, ID recognition, pre-diagnosis, result integration and human review</span><span class="i18n-block-ja"><strong>業務への組込み</strong> — 対象割当、番号認識、先行診断、結果反映、人による確認</span></li><li><span class="i18n-block-ko"><strong>근거 기반 진단</strong> — 원문과 진단규칙을 토대로 LLM의 문맥 분석을 결합하고 근거 부족 시 판단 보류</span><span class="i18n-block-en"><strong>Evidence-led diagnosis</strong> — combine source documents and rules with LLM contextual analysis; defer when evidence is insufficient</span><span class="i18n-block-ja"><strong>根拠に基づく診断</strong> — 原文とルールにLLMの文脈分析を組み合わせ、根拠不足時は保留</span></li><li><span class="i18n-block-ko"><strong>기술 기반</strong> — Hybrid Retrieval, Agentic Orchestration, 규칙 가드레일과 근거 검증을 활용·고도화</span><span class="i18n-block-en"><strong>Technical foundation</strong> — use and refine hybrid retrieval, agentic orchestration, rule guardrails and evidence verification</span><span class="i18n-block-ja"><strong>技術基盤</strong> — Hybrid Retrieval、Agentic Orchestration、ルールガードレール、根拠検証を活用・高度化</span></li><li><span class="i18n-block-ko"><strong>Human-in-the-Loop</strong> — 모든 최종 확정은 진단관이 수행하고 검수 결과를 향후 개선에 활용</span><span class="i18n-block-en"><strong>Human-in-the-Loop</strong> — officers make every final determination; review feedback informs improvements</span><span class="i18n-block-ja"><strong>Human-in-the-Loop</strong> — 最終確定はすべて診断官が行い、確認結果を今後の改善に活用</span></li></ul></div></div>
+<div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><span><span class="i18n-block-ko">에이전트 역할 맵</span><span class="i18n-block-en">Agent roles</span><span class="i18n-block-ja">エージェントの役割マップ</span></span><i class="fas fa-chevron-down chev" aria-hidden="true"></i></button><div class="acc-panel"><p><span class="i18n-block-ko">Agentic AI는 Ambient AI의 내부 실행을 지원하는 기술입니다. 기존 EQAI의 13종 에이전트 역할 모델은 검색·검증·작성·지원으로 구분됩니다. 아래 역할 맵은 기능적 설계이며, 모든 에이전트가 개별 운영 진단에 반드시 호출된다는 뜻은 아닙니다.</span><span class="i18n-block-en">Agentic AI supports execution inside Ambient AI. EQAI's existing 13-role agent model groups retrieval, audit, drafting and support. This is a functional design, not a claim that every agent runs on every case.</span><span class="i18n-block-ja">Agentic AIはAmbient AIの内部実行を支えます。EQAIの既存13種の役割モデルは検索・検証・作成・支援に分類されます。機能設計を示すもので、各案件で全エージェントを呼び出す意味ではありません。</span></p><div class="pipeline" aria-label="Embedded diagnosis pipeline"><span class="node"><span class="i18n-block-ko">진단번호</span><span class="i18n-block-en">Diagnosis ID</span><span class="i18n-block-ja">診断番号</span></span><span class="arrow">→</span><span class="node">Researcher</span><span class="arrow">→</span><span class="node">Auditor</span><span class="arrow">→</span><span class="node">Adjudicator</span><span class="arrow">→</span><span class="node"><span class="i18n-block-ko">결과 탑재</span><span class="i18n-block-en">Embed results</span><span class="i18n-block-ja">結果反映</span></span><span class="arrow">→</span><span class="node hitl">HITL</span></div><div class="agent-roles">
                         <div class="agent-group">
                             <h4><i class="fas fa-magnifying-glass" aria-hidden="true"></i>
                                 <span class="i18n-block-ko"> 검색 그룹</span>
@@ -1398,146 +1303,11 @@
                                 <span class="i18n-block-ja">書式・チェックリスト・法令改正の検知で審査基準の遵守を補助します。</span>
                             </p>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="acc-item">
-                <button type="button" class="acc-btn" aria-expanded="false">
-                    <span><span class="i18n-block-ko">품질과 신뢰</span><span class="i18n-block-en">Quality &amp; trust</span><span class="i18n-block-ja">品質と信頼</span></span>
-                    <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
-                </button>
-                <div class="acc-panel">
-                    <p class="i18n-block-ko">
-                        EQAI는 “좋은 AI”라는 주장 대신 <strong>측정 가능한 지표</strong>로 품질을 관리합니다.
-                        지표는 내부 평가셋(골든셋)과 온라인 로그로 주기적으로 측정하며, 공개 가능한 요약 대시보드를 준비하고 있습니다.
-                    </p>
-                    <p class="i18n-block-en">
-                        Instead of claiming to be “good AI”, EQAI manages quality with <strong>measurable metrics</strong>,
-                        measured periodically against internal golden sets and online logs. A public summary dashboard is in preparation.
-                    </p>
-                    <p class="i18n-block-ja">
-                        EQAIは「良いAI」という主張ではなく<strong>測定可能な指標</strong>で品質を管理します。
-                        指標は内部評価セット（ゴールデンセット）とオンラインログで定期的に測定し、公開可能なサマリーダッシュボードを準備しています。
-                    </p>
-                    <ul class="effect-list">
-                        <li><strong>Groundedness / Faithfulness</strong>
-                            <span class="i18n-block-ko"> — 답변이 검색된 근거에 충실한지</span>
-                            <span class="i18n-block-en"> — whether answers stay faithful to retrieved evidence</span>
-                            <span class="i18n-block-ja"> — 回答が検索された根拠に忠実か</span>
-                        </li>
-                        <li><strong>Citation Precision · Recall · Faithfulness</strong>
-                            <span class="i18n-block-ko"> — 인용이 정확하고 빠짐없으며 내용과 일치하는지</span>
-                            <span class="i18n-block-en"> — whether citations are precise, complete, and faithful</span>
-                            <span class="i18n-block-ja"> — 引用が正確で漏れなく内容と一致するか</span>
-                        </li>
-                        <li><strong><span class="i18n-block-ko">거절률</span><span class="i18n-block-en">Abstention rate</span><span class="i18n-block-ja">拒否率</span></strong>
-                            <span class="i18n-block-ko"> — 확신이 없을 때 답 대신 거절하는 비율</span>
-                            <span class="i18n-block-en"> — how often uncertain cases abstain instead of answering</span>
-                            <span class="i18n-block-ja"> — 確信がないとき回答の代わりに拒否する割合</span>
-                        </li>
-                        <li><strong><span class="i18n-block-ko">HITL 회수율</span><span class="i18n-block-en">HITL catch rate</span><span class="i18n-block-ja">HITL回収率</span></strong>
-                            <span class="i18n-block-ko"> — 신뢰도 임계값 미만 건이 진단관 검토로 넘어가는 비율</span>
-                            <span class="i18n-block-en"> — share of below-threshold cases routed to human review</span>
-                            <span class="i18n-block-ja"> — 信頼度しきい値未満の案件が診断官レビューに回る割合</span>
-                        </li>
-                        <li><strong><span class="i18n-block-ko">업무 완수율 · 응답시간</span><span class="i18n-block-en">Task success · latency</span><span class="i18n-block-ja">タスク成功率・応答時間</span></strong>
-                            <span class="i18n-block-ko"> — 업무 완수율과 평균 응답 시간</span>
-                            <span class="i18n-block-en"> — task success and average response time</span>
-                            <span class="i18n-block-ja"> — タスク成功率と平均応答時間</span>
-                        </li>
-                    </ul>
-                    <p class="i18n-block-ko" style="margin-top:0.6rem">
-                        모든 답변·검색에는 <strong>기준일·법령 버전·지식베이스 스냅샷</strong>을 함께 표기해 낡은 정보의 위험을 줄입니다.
-                    </p>
-                    <p class="i18n-block-en" style="margin-top:0.6rem">
-                        Every answer and search shows its <strong>as-of date, statute version, and knowledge-base snapshot</strong> to reduce stale-information risk.
-                    </p>
-                    <p class="i18n-block-ja" style="margin-top:0.6rem">
-                        すべての回答・検索には<strong>基準日・法令バージョン・知識ベースのスナップショット</strong>を併記し、古い情報のリスクを軽減します。
-                    </p>
-                </div>
-            </div>
-
-            <div class="acc-item">
-                <button type="button" class="acc-btn" aria-expanded="false">
-                    <span><span class="i18n-block-ko">개발 방향 (로드맵)</span><span class="i18n-block-en">Roadmap</span><span class="i18n-block-ja">開発方向（ロードマップ）</span></span>
-                    <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
-                </button>
-                <div class="acc-panel">
-                    <p class="roadmap-group"><span class="tag tag-near">NEAR</span><span class="i18n-block-ko">지금 ~ 분기 내</span><span class="i18n-block-en">Now ~ this quarter</span><span class="i18n-block-ja">今 ～ 今四半期内</span></p>
-                    <ul class="effect-list">
-                        <li class="i18n-block-ko">인용 강제 UI + 링크 무결성 검사</li>
-                        <li class="i18n-block-en">Citation-enforced UI + link integrity checks</li>
-                        <li class="i18n-block-ja">引用強制UI + リンク整合性チェック</li>
-                        <li class="i18n-block-ko">Retrieval / Groundedness / Citation 지표 대시보드</li>
-                        <li class="i18n-block-en">Retrieval / Groundedness / Citation metrics dashboard</li>
-                        <li class="i18n-block-ja">Retrieval / Groundedness / Citation 指標ダッシュボード</li>
-                        <li class="i18n-block-ko">신뢰도 임계값 기반 HITL 큐</li>
-                        <li class="i18n-block-en">Confidence-threshold HITL queue</li>
-                        <li class="i18n-block-ja">信頼度しきい値ベースのHITLキュー</li>
-                        <li class="i18n-block-ko">지식베이스 기준일·버전 표기</li>
-                        <li class="i18n-block-en">Knowledge-base as-of date &amp; version labels</li>
-                        <li class="i18n-block-ja">知識ベースの基準日・バージョン表記</li>
-                    </ul>
-                    <p class="roadmap-group"><span class="tag tag-mid">MID</span><span class="i18n-block-ko">중기</span><span class="i18n-block-en">Mid-term</span><span class="i18n-block-ja">中期</span></p>
-                    <ul class="effect-list">
-                        <li class="i18n-block-ko">Hierarchical / Graph RAG — 법령·심사기준·사례 계층 검색</li>
-                        <li class="i18n-block-en">Hierarchical / Graph RAG — statute, guideline, and case hierarchies</li>
-                        <li class="i18n-block-ja">Hierarchical / Graph RAG — 法令・審査基準・事例の階層検索</li>
-                        <li class="i18n-block-ko">Researcher–Auditor–Adjudicator 패턴 공식화</li>
-                        <li class="i18n-block-en">Formalize the Researcher–Auditor–Adjudicator pattern</li>
-                        <li class="i18n-block-ja">Researcher–Auditor–Adjudicatorパターンの公式化</li>
-                        <li class="i18n-block-ko">도메인 평가셋 확장 + 공개 요약 리포트</li>
-                        <li class="i18n-block-en">Grow domain eval sets + public summary reports</li>
-                        <li class="i18n-block-ja">ドメイン評価セットの拡充 + 公開サマリーレポート</li>
-                        <li class="i18n-block-ko">상표·디자인 비교봇 재개 (멀티모달 비교 평가 포함)</li>
-                        <li class="i18n-block-en">Relaunch Trademark &amp; Design Compare (incl. multimodal comparison)</li>
-                        <li class="i18n-block-ja">商標・デザイン比較ボットの再開（マルチモーダル比較評価を含む）</li>
-                    </ul>
-                    <p class="i18n-block-ko"><strong>Ambient AI 목표:</strong> 배정 이벤트 기반 선행진단, 진단결과 자동 탑재 및 인간 검수. <a href="ambient-ai.html">상세 로드맵 →</a></p>
-                    <p class="i18n-block-en"><strong>Ambient AI target:</strong> event-triggered pre-diagnosis, embedded results and human review. <a href="ambient-ai.html">Full roadmap →</a></p>
-                    <p class="i18n-block-ja"><strong>Ambient AIの目標:</strong> 割当イベントによる先行診断、結果の自動反映、人による確認。 <a href="ambient-ai.html">詳細ロードマップ →</a></p>
-                    <p class="roadmap-group"><span class="tag tag-long">LONG</span><span class="i18n-block-ko">장기</span><span class="i18n-block-en">Long-term</span><span class="i18n-block-ja">長期</span></p>
-                    <ul class="effect-list">
-                        <li class="i18n-block-ko">Neuro-symbolic 모순·누락 탐지의 설명 가능 리포트 제품화</li>
-                        <li class="i18n-block-en">Productize explainable reports from neuro-symbolic contradiction/gap detection</li>
-                        <li class="i18n-block-ja">Neuro-symbolicの矛盾・欠落検知の説明可能レポート製品化</li>
-                        <li class="i18n-block-ko">조직 단위 AI 거버넌스(권한·감사·모델 카드)와 연동</li>
-                        <li class="i18n-block-en">Integrate org-level AI governance (permissions, audits, model cards)</li>
-                        <li class="i18n-block-ja">組織単位のAIガバナンス（権限・監査・モデルカード）と連携</li>
-                        <li class="i18n-block-ko">경량 도메인 적응(LoRA 등)은 평가 통과 시에만 배포</li>
-                        <li class="i18n-block-en">Lightweight domain adaptation (LoRA etc.) ships only after passing evaluation</li>
-                        <li class="i18n-block-ja">軽量ドメイン適応（LoRA等）は評価通過時のみ配備</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="acc-item">
-                <button type="button" class="acc-btn" aria-expanded="false">
-                    <span><span class="i18n-block-ko">비전</span><span class="i18n-block-en">Vision</span><span class="i18n-block-ja">ビジョン</span></span>
-                    <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
-                </button>
-                <div class="acc-panel">
-                    <p class="i18n-block-ko">
-                        EQAI는 심사품질 업무의 <strong>검증 가능한 동반자</strong>입니다.
-                        빠르게 초안을 만들되, <strong>근거·인용·거절·사람 검토</strong>로 품질을 지킵니다.
-                        다음 목표는 <strong>Ambient AI (Zero-Prompt AI)</strong>입니다. 별도 지시 없이 AI가 사전진단하고 결과를 진단시스템에 탑재하면, 진단관이 검수·확정하는 업무 내재형 체계를 지향합니다. <a href="ambient-ai.html">개념과 체험 보기 →</a>
-                    </p>
-                    <p class="i18n-block-en">
-                        EQAI is a <strong>verifiable companion</strong> for examination-quality work —
-                        draft fast, and protect quality with <strong>evidence, citations, abstention, and human review</strong>.
-                        Our next goal is <strong>Ambient AI (Zero-Prompt AI)</strong>: pre-diagnosis and embedded results without per-case prompts, followed by human review and confirmation. <a href="ambient-ai.html">Explore concept &amp; demo →</a>
-                    </p>
-                    <p class="i18n-block-ja">
-                        EQAIは審査品質業務の<strong>検証可能なパートナー</strong>です。
-                        素早く草案を作りつつ、<strong>根拠・引用・拒否・人のレビュー</strong>で品質を守ります。
-                        次の目標は<strong>Ambient AI (Zero-Prompt AI)</strong>です。個別の指示なしでAIが事前診断し、結果を診断システムに反映し、診断官が確認・確定する業務を目指します。 <a href="ambient-ai.html">コンセプト・体験を見る →</a>
-                    </p>
-                </div>
-            </div>
-        </div>
-
+                    </div></div></div>
+<div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><span><span class="i18n-block-ko">품질과 신뢰</span><span class="i18n-block-en">Quality &amp; trust</span><span class="i18n-block-ja">品質と信頼</span></span><i class="fas fa-chevron-down chev" aria-hidden="true"></i></button><div class="acc-panel"><p><span class="i18n-block-ko">AI가 먼저 진단하더라도 AI 결과가 최종 판단은 아닙니다. 진단관이 근거를 검토하고 수정 또는 보류할 수 있으며 최종 확정합니다. 원문 미확보나 근거 충돌을 적정으로 단정해서는 안 됩니다.</span><span class="i18n-block-en">Pre-diagnosis is not the final decision. Officers review evidence, may revise or defer, and make the final determination. Missing or conflicting evidence must not be treated as a finding of adequacy.</span><span class="i18n-block-ja">AI事前診断は最終判断ではありません。診断官が根拠を確認し、修正・保留または確定します。原文未取得や根拠の矛盾を適正と断定してはいけません。</span></p><p><span class="i18n-block-ko">운영 품질의 개선·평가에는 다음 지표를 활용할 수 있습니다. 수치나 달성률은 이 페이지에서 제시하지 않습니다.</span><span class="i18n-block-en">The following metrics can guide operational evaluation and improvement. No measured values or achievement rates are claimed here.</span><span class="i18n-block-ja">運用品質の改善・評価には以下の指標を活用できます。本ページでは実測値や達成率を示しません。</span></p><ul class="effect-list"><li><span class="i18n-block-ko"><strong>Groundedness / Citation</strong> — 진단 근거의 충실성·인용 정확도</span><span class="i18n-block-en"><strong>Groundedness / Citation</strong> — evidence fidelity and citation accuracy</span><span class="i18n-block-ja"><strong>Groundedness / Citation</strong> — 根拠忠実性と引用精度</span></li><li><span class="i18n-block-ko"><strong>Zero-Prompt / Ready-Before-Review</strong> — 개별 지시 없는 진단 비율과 검수 전 결과 준비율</span><span class="i18n-block-en"><strong>Zero-Prompt / Ready-Before-Review</strong> — share without per-case instructions and readiness before review</span><span class="i18n-block-ja"><strong>Zero-Prompt / Ready-Before-Review</strong> — 個別指示なしの割合と確認前準備率</span></li><li><span class="i18n-block-ko"><strong>Correction / Abstention</strong> — 진단관 수정률과 근거 부족 시 보류율</span><span class="i18n-block-en"><strong>Correction / Abstention</strong> — officer correction rate and deferral when evidence is insufficient</span><span class="i18n-block-ja"><strong>Correction / Abstention</strong> — 診断官の修正率と根拠不足時の保留率</span></li><li><span class="i18n-block-ko"><strong>Review Time / Traceability</strong> — 검수시간 및 원문·규칙·판단근거 추적 가능성</span><span class="i18n-block-en"><strong>Review Time / Traceability</strong> — review time and traceability of documents, rules and evidence</span><span class="i18n-block-ja"><strong>Review Time / Traceability</strong> — 確認時間と原文・ルール・根拠の追跡性</span></li></ul></div></div>
+<div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><span><span class="i18n-block-ko">개발 방향 (로드맵)</span><span class="i18n-block-en">Roadmap</span><span class="i18n-block-ja">開発方向（ロードマップ）</span></span><i class="fas fa-chevron-down chev" aria-hidden="true"></i></button><div class="acc-panel"><p><span class="i18n-block-ko">Ambient AI의 기본 업무 흐름은 이미 운영 중입니다. 개발 방향은 도입 자체가 아니라 현재 운영의 안정화, 진단 품질 고도화, 검수 피드백 개선 및 검증된 적용 범위의 확장입니다.</span><span class="i18n-block-en">The core Ambient AI workflow is already in operation. The roadmap is about reliability, diagnosis quality, review feedback and validated expansion—not initial adoption.</span><span class="i18n-block-ja">Ambient AIの基本業務フローはすでに運用中です。ロードマップは導入そのものではなく、安定化・診断品質向上・確認フィードバック改善・検証済み適用範囲拡張です。</span></p><p class="roadmap-group"><span class="tag tag-near">NOW</span><span class="i18n-block-ko">현재 운영 · 업무 내재화</span><span class="i18n-block-en">In operation · embedded workflow</span><span class="i18n-block-ja">現在運用中・業務への組込み</span></p><ul class="effect-list"><li><span class="i18n-block-ko">진단번호 자동 인식 → AI 사전진단 → 진단결과 자동 탑재 → 진단관 검수·확정</span><span class="i18n-block-en">Recognize case IDs → pre-diagnose → embed results → human review and confirmation</span><span class="i18n-block-ja">診断番号の自動認識 → AI事前診断 → 結果の自動反映 → 診断官の確認・確定</span></li><li><span class="i18n-block-ko">진단관의 개별 AI 호출·프롬프트 입력 없이 일상 업무에서 결과를 이용</span><span class="i18n-block-en">Results in the daily workflow without per-case AI invocation or prompting</span><span class="i18n-block-ja">個別のAI呼出しやプロンプト入力なしで通常業務に結果を利用</span></li></ul><p class="roadmap-group"><span class="tag tag-near">NEAR</span><span class="i18n-block-ko">단기 · 운영 안정성과 검증 강화</span><span class="i18n-block-en">Near term · reliability and verification</span><span class="i18n-block-ja">短期・運用安定性と検証の強化</span></p><ul class="effect-list"><li><span class="i18n-block-ko">자료 확보 실패·중복 처리·재처리 등 예외 관리와 자동 탑재 안정성 강화</span><span class="i18n-block-en">Improve exception handling, retries, deduplication and reliable result integration</span><span class="i18n-block-ja">資料取得失敗・重複・再処理などの例外管理と結果反映の安定性を強化</span></li><li><span class="i18n-block-ko">원문·인용 위치·진단규칙 버전의 추적성 및 검수 이력 강화</span><span class="i18n-block-en">Strengthen traceability of documents, citations, rule versions and review history</span><span class="i18n-block-ja">原文・引用箇所・診断ルール版の追跡性と確認履歴を強化</span></li><li><span class="i18n-block-ko">사전진단 준비율·진단관 수정률·근거 충실성·검수시간 등 평가 지표 정비</span><span class="i18n-block-en">Refine readiness, correction rate, grounding and review-time metrics</span><span class="i18n-block-ja">事前診断準備率・修正率・根拠忠実性・確認時間の指標を整備</span></li></ul><p class="roadmap-group"><span class="tag tag-mid">MID</span><span class="i18n-block-ko">중기 · 진단 정밀도와 피드백 개선</span><span class="i18n-block-en">Mid term · precision and feedback</span><span class="i18n-block-ja">中期・診断精度とフィードバックの改善</span></p><ul class="effect-list"><li><span class="i18n-block-ko">Hybrid / Graph RAG 및 규칙·LLM 결합을 고도화하여 진단 근거와 설명력 향상</span><span class="i18n-block-en">Improve hybrid/graph retrieval and rule–LLM integration for evidence and explainability</span><span class="i18n-block-ja">Hybrid／Graph RAGとルール・LLM連携を高度化し、根拠と説明力を向上</span></li><li><span class="i18n-block-ko">진단관 검수·수정 사례를 평가셋에 반영하고 검증·승인을 거쳐 규칙 개선</span><span class="i18n-block-en">Use review and correction cases in evaluation sets; improve rules through verification and approval</span><span class="i18n-block-ja">確認・修正事例を評価セットに反映し、検証・承認を経てルールを改善</span></li><li><span class="i18n-block-ko">상표·디자인 등 다른 업무로의 적용 확대는 분야별 검증 후 추진</span><span class="i18n-block-en">Expand to other domains such as trademark and design after domain-specific validation</span><span class="i18n-block-ja">商標・意匠等への適用拡大は分野別検証後に推進</span></li></ul><p class="roadmap-group"><span class="tag tag-long">LONG</span><span class="i18n-block-ko">장기 · 신뢰 가능한 업무 내재화 확장</span><span class="i18n-block-en">Long term · trustworthy embedded intelligence</span><span class="i18n-block-ja">長期・信頼できる業務内蔵型AIの拡張</span></p><ul class="effect-list"><li><span class="i18n-block-ko">권한·감사·개인정보 보호와 모델 변경 검증 등 운영 거버넌스 강화</span><span class="i18n-block-en">Strengthen permissions, auditing, privacy and model-change validation</span><span class="i18n-block-ja">権限・監査・個人情報保護・モデル変更検証等の運用ガバナンスを強化</span></li><li><span class="i18n-block-ko">검증된 진단 기능과 업무 연계를 확대하되 최종 판단권은 진단관에게 유지</span><span class="i18n-block-en">Expand validated capabilities and workflow integration while preserving human decision authority</span><span class="i18n-block-ja">検証済み機能と業務連携を拡張しつつ最終判断権を診断官に維持</span></li></ul></div></div>
+<div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><span><span class="i18n-block-ko">비전</span><span class="i18n-block-en">Vision</span><span class="i18n-block-ja">ビジョン</span></span><i class="fas fa-chevron-down chev" aria-hidden="true"></i></button><div class="acc-panel"><p><span class="i18n-block-ko"><strong>AI를 사용하는 업무에서, AI가 내재된 업무로.</strong> EQAI는 이미 구현된 Ambient AI 진단체계를 바탕으로, AI 조작 부담은 줄이고 인간의 판단과 책임을 강화하는 업무환경을 발전시켜 나갑니다.</span><span class="i18n-block-en"><strong>From using AI to working with AI embedded in the workflow.</strong> Building on the implemented Ambient AI diagnosis workflow, EQAI advances an environment with less AI interaction and stronger human judgment and responsibility.</span><span class="i18n-block-ja"><strong>AIを使う業務から、AIが組み込まれた業務へ。</strong> 実装済みのAmbient AI診断を基盤に、AI操作の負担を減らし、人の判断と責任を強化する業務環境を発展させます。</span></p><p><span class="i18n-block-ko"><a href="ambient-ai.html">운영 방식과 체험 보기 →</a></span><span class="i18n-block-en"><a href="ambient-ai.html">See the workflow and demo →</a></span><span class="i18n-block-ja"><a href="ambient-ai.html">運用方式・体験を見る →</a></span></p></div></div>
+</div>
         <div class="feature-grid" style="margin-top: 2rem;">
             <article class="card">
                 <div class="icon-box"><i class="fas fa-magnifying-glass-plus" aria-hidden="true"></i></div>
@@ -1552,9 +1322,9 @@
                 <div class="icon-box"><i class="fas fa-robot" aria-hidden="true"></i></div>
                 <h3>Agentic Orchestration</h3>
                 <ul class="effect-list">
-                    <li class="i18n-block-ko">다단계 계획·도구 사용·재검색이 가능한 에이전트 루프</li>
-                    <li class="i18n-block-en">Agent loops with multi-step planning, tools, re-retrieval</li>
-                    <li class="i18n-block-ja">多段階の計画・ツール使用・再検索が可能なエージェントループ</li>
+                    <li class="i18n-block-ko">Ambient AI 내부 실행을 지원하는 다단계 계획·도구 사용·재검색</li>
+                    <li class="i18n-block-en">Multi-step planning, tools and re-retrieval supporting Ambient AI execution</li>
+                    <li class="i18n-block-ja">Ambient AIの内部実行を支える多段階計画・ツール使用・再検索</li>
                 </ul>
             </article>
             <article class="card">
@@ -1588,9 +1358,9 @@
                 <div class="icon-box"><i class="fas fa-square-poll-vertical" aria-hidden="true"></i></div>
                 <h3>Evaluation &amp; HITL</h3>
                 <ul class="effect-list">
-                    <li class="i18n-block-ko">Groundedness·Citation·거절률 측정 + 사람 검토 루프</li>
-                    <li class="i18n-block-en">Groundedness, citation &amp; abstention metrics + human review</li>
-                    <li class="i18n-block-ja">Groundedness・Citation・拒否率の測定 + 人のレビューループ</li>
+                    <li class="i18n-block-ko">근거 충실성·인용·검수 전 준비율·진단관 수정률 등 평가와 인간 검수</li>
+                    <li class="i18n-block-en">Grounding, citations, readiness and correction metrics + human review</li>
+                    <li class="i18n-block-ja">根拠忠実性・引用・準備率・修正率等の評価と人の確認</li>
                 </ul>
             </article>
         </div>
@@ -1843,17 +1613,17 @@
                     category: 'diagnosis',
                     href: 'ambient-ai.html',
                     img: 'images/services/ambient-ai-card.svg',
-                    badge: 'experimental',
-                    badgeKo: '비전·체험',
-                    badgeEn: 'Vision & demo',
-                    badgeJa: 'ビジョン・体験',
+                    badge: 'new',
+                    badgeKo: '운영 소개',
+                    badgeEn: 'Workflow & demo',
+                    badgeJa: '運用紹介',
                     titleKo: 'Ambient AI 진단',
                     titleEn: 'Ambient AI Diagnosis',
                     titleJa: 'Ambient AI 診断',
                     enLabel: 'Zero-Prompt AI',
-                    descKo: 'AI가 먼저 진단하고 진단관이 검수·확정하는 업무 내재형 심사품질진단의 미래를 체험합니다.',
-                    descEn: 'Explore a future workflow where AI prepares examination-quality diagnoses and officers review and decide.',
-                    descJa: 'AIが先行診断し、診断官が確認・確定する業務内蔵型の審査品質診断を体験します。',
+                    descKo: '현재 운영 중인 무지시형 선행진단·진단결과 자동 탑재·진단관 검수 업무를 소개하고 가상 사례로 체험합니다.',
+                    descEn: 'Explore the operating workflow: automatic pre-diagnosis, embedded results and officer review, with fictional examples.',
+                    descJa: '運用中の自動事前診断・結果自動反映・診断官確認を紹介し、架空事例で体験します。',
                     audienceKo: '진단관·연구자',
                     audienceEn: 'Reviewers & researchers',
                     audienceJa: '診断官・研究者',
