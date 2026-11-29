@@ -1,0 +1,262 @@
+<!doctype html><html lang="ko" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ambient AI 진단시스템 | EQAI Center</title><meta name="description" content="현재 운영 중인 Ambient AI 심사품질진단 업무 흐름과 공개용 가상 체험."><meta name="theme-color" content="#0a0a23"><style>
+:root {
+            --bg: #05050f;
+            --bg2: #0a0a23;
+            --bg3: #000;
+            --bg4: #000;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --acc-bg: rgba(255, 255, 255, 0.04);
+            --agent-group-bg: rgba(255, 255, 255, 0.03);
+            --cyan: #00E5FF;
+            --violet: #A78BFA;
+            --coral: #FF6B6B;
+            --gold: #FFD700;
+            --text: #f1f5f9;
+            --text-soft: #cbd5e1;
+            --text-strong: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(0, 229, 255, 0.28);
+            --border-soft: rgba(0, 229, 255, 0.2);
+            --border-strong: rgba(0, 229, 255, 0.45);
+            --nav-h: 64px;
+            --focus: #67e8f9;
+            --radius: 18px;
+            --nav-bg: rgba(5, 5, 15, 0.82);
+            --nav-bg-mobile: rgba(5, 5, 18, 0.96);
+            --nav-border: rgba(0, 229, 255, 0.15);
+            --hover-bg: rgba(0, 229, 255, 0.12);
+            --btn-bg: rgba(0, 0, 0, 0.45);
+            --input-bg: rgba(0, 0, 0, 0.45);
+            --shadow-card: rgba(0, 0, 0, 0.45);
+            --shadow-card-lg: rgba(0, 0, 0, 0.4);
+            --card-border-hover: rgba(0, 229, 255, 0.55);
+            --card-glow: rgba(0, 229, 255, 0.18);
+            --chip-bg: rgba(0, 229, 255, 0.1);
+            --chip-border: rgba(0, 229, 255, 0.22);
+            --chip-text: #a5f3fc;
+            --thumb-bg: #0a0a23;
+            --grad-1: #00E5FF;
+            --grad-2: #A78BFA;
+            --grad-3: #FF6B6B;
+            --grad-h2-1: #00E5FF;
+            --grad-h2-2: #00B4D8;
+            --grad-h2-3: #A78BFA;
+            --icon-glow: rgba(0, 229, 255, 0.5);
+            --partner-grad-1: #FFD700;
+            --partner-grad-2: #FF6B6B;
+            --partner-img-border: rgba(0, 229, 255, 0.28);
+            --partner-glow: rgba(0, 229, 255, 0.45);
+            --partner-glow-hover: rgba(0, 229, 255, 0.7);
+            --footer-grad: #000;
+            --footer-text: #94a3b8;
+            --sun-glow: rgba(0, 229, 255, 0.06);
+            --garden-glow: rgba(0, 0, 0, 0);
+            --hitl-bg: rgba(255, 107, 107, 0.1);
+            --hitl-border: rgba(255, 107, 107, 0.4);
+            --hitl-text: #fecaca;
+            --tag-near-bg: rgba(0, 229, 255, 0.12);
+            --tag-near-text: #67e8f9;
+            --tag-near-border: rgba(0, 229, 255, 0.35);
+            --tag-mid-bg: rgba(167, 139, 250, 0.14);
+            --tag-mid-text: #c4b5fd;
+            --tag-mid-border: rgba(167, 139, 250, 0.4);
+            --tag-long-bg: rgba(255, 215, 0, 0.12);
+            --tag-long-text: #fde047;
+            --tag-long-border: rgba(255, 215, 0, 0.4);
+            --skip-text: #041016;
+            --thumb-contain-bg: #e8f4fb;
+        }
+html[data-theme="light"] {
+            --bg: #f0f9ff;
+            --bg2: #e0f2fe;
+            --bg3: #bae6fd;
+            --bg4: #a7f3d0;
+            --bg-card: rgba(255, 255, 255, 0.72);
+            --acc-bg: rgba(255, 255, 255, 0.68);
+            --agent-group-bg: rgba(255, 255, 255, 0.62);
+            --cyan: #0891b2;
+            --violet: #7c3aed;
+            --coral: #e11d48;
+            --gold: #d97706;
+            --text: #0f172a;
+            --text-soft: #334155;
+            --text-strong: #0f172a;
+            --muted: #475569;
+            --border: rgba(8, 145, 178, 0.35);
+            --border-soft: rgba(8, 145, 178, 0.25);
+            --border-strong: rgba(8, 145, 178, 0.55);
+            --focus: #0369a1;
+            --nav-bg: rgba(240, 249, 255, 0.88);
+            --nav-bg-mobile: rgba(240, 249, 255, 0.97);
+            --nav-border: rgba(8, 145, 178, 0.2);
+            --hover-bg: rgba(8, 145, 178, 0.12);
+            --btn-bg: rgba(255, 255, 255, 0.78);
+            --input-bg: rgba(255, 255, 255, 0.85);
+            --shadow-card: rgba(2, 132, 199, 0.14);
+            --shadow-card-lg: rgba(2, 132, 199, 0.12);
+            --card-border-hover: rgba(8, 145, 178, 0.55);
+            --card-glow: rgba(2, 132, 199, 0.2);
+            --chip-bg: rgba(8, 145, 178, 0.1);
+            --chip-border: rgba(8, 145, 178, 0.3);
+            --chip-text: #0e7490;
+            --thumb-bg: #dbeafe;
+            --grad-1: #0284c7;
+            --grad-2: #7c3aed;
+            --grad-3: #e11d48;
+            --grad-h2-1: #0284c7;
+            --grad-h2-2: #0891b2;
+            --grad-h2-3: #7c3aed;
+            --icon-glow: rgba(2, 132, 199, 0.35);
+            --partner-grad-1: #b45309;
+            --partner-grad-2: #e11d48;
+            --partner-img-border: rgba(8, 145, 178, 0.3);
+            --partner-glow: rgba(2, 132, 199, 0.3);
+            --partner-glow-hover: rgba(2, 132, 199, 0.5);
+            --footer-grad: rgba(2, 132, 199, 0.1);
+            --footer-text: #475569;
+            --sun-glow: rgba(250, 204, 21, 0.5);
+            --garden-glow: rgba(110, 231, 183, 0.4);
+            --hitl-bg: rgba(225, 29, 72, 0.08);
+            --hitl-border: rgba(225, 29, 72, 0.35);
+            --hitl-text: #be123c;
+            --tag-near-bg: rgba(8, 145, 178, 0.12);
+            --tag-near-text: #0e7490;
+            --tag-near-border: rgba(8, 145, 178, 0.35);
+            --tag-mid-bg: rgba(124, 58, 237, 0.12);
+            --tag-mid-text: #6d28d9;
+            --tag-mid-border: rgba(124, 58, 237, 0.35);
+            --tag-long-bg: rgba(217, 119, 6, 0.12);
+            --tag-long-text: #b45309;
+            --tag-long-border: rgba(217, 119, 6, 0.35);
+            --skip-text: #ffffff;
+            --thumb-contain-bg: #f2faff;
+        }
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%);color:var(--text);font-family:"Noto Sans KR","Noto Sans JP",system-ui,sans-serif;line-height:1.65;min-height:100vh}
+a{color:var(--cyan)}a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.i18n-block-en,.i18n-block-ja{display:none!important}html[lang="en"] .i18n-block-ko,html[lang="ja"] .i18n-block-ko{display:none!important}html[lang="en"] .i18n-block-en,html[lang="ja"] .i18n-block-ja{display:revert!important}
+.ambient-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.8rem max(1rem,calc((100% - 1120px)/2));background:var(--nav-bg-mobile);border-bottom:1px solid var(--nav-border)}
+.ambient-top a{text-decoration:none;font-weight:700;white-space:nowrap}.ambient-top div{display:flex;gap:.4rem}.ambient-top button{background:var(--btn-bg);color:var(--cyan);font:inherit;font-size:.85rem;border:1px solid var(--border);border-radius:999px;padding:.45rem .65rem;cursor:pointer}
+main#ambient-ai{width:min(1120px,100%);margin:auto;padding:1.2rem clamp(.85rem,3vw,2rem) 2rem}
+#ambient-ai .section-head{margin:2.8rem 0 1.5rem;text-align:center}#ambient-ai h1{font-size:clamp(1.5rem,4vw,2.35rem);line-height:1.25;color:var(--cyan)}
+#ambient-ai .section-lead{max-width:820px;margin:.8rem auto;color:var(--text-soft)}
+#ambient-ai .ambient-poster-intro{max-width:590px;margin:0 auto;text-align:center}
+#ambient-ai .ambient-poster-intro a{display:block;border-radius:var(--radius)}
+#ambient-ai .ambient-poster-intro img{display:block;width:100%;max-width:none;height:auto;border-radius:var(--radius);border:1px solid var(--border-soft);box-shadow:0 10px 30px var(--shadow-card)}
+#ambient-ai .ambient-poster-intro figcaption{margin-top:.5rem;color:var(--muted);font-size:.875rem}
+.ambient-footer{text-align:center;color:var(--muted);padding:1rem;border-top:1px solid var(--border-soft);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><style id="ambient-style">
+#ambient-ai{scroll-margin-top:calc(var(--nav-h) + 16px);overflow-wrap:anywhere}
+#ambient-ai [hidden]{display:none!important}
+#ambient-ai .ambient-kicker,#ambient-ai small{color:var(--cyan);font-weight:700;letter-spacing:.06em}
+#ambient-ai .ambient-slogan{font-size:clamp(1.25rem,3vw,2rem);font-weight:800;color:var(--text-strong);margin:.5em 0}
+#ambient-ai .ambient-notice{font-size:.88rem;color:var(--muted);margin:1rem 0;line-height:1.6}
+#ambient-ai .ambient-stages,#ambient-ai .ambient-principles,#ambient-ai .ambient-roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#ambient-ai .ambient-principles{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+#ambient-ai .ambient-roadmap{grid-template-columns:repeat(4,minmax(0,1fr))}
+#ambient-ai .ambient-tile,#ambient-ai .ambient-demo,#ambient-ai .ambient-metrics{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:var(--radius);padding:1.2rem;min-width:0}
+#ambient-ai .ambient-target{border-color:var(--border-strong);background:var(--chip-bg)}
+#ambient-ai h3,#ambient-ai h4{color:var(--text-strong);line-height:1.4;margin:.55rem 0}
+#ambient-ai p{line-height:1.65}
+#ambient-ai .ambient-layout{display:grid;grid-template-columns:1fr .82fr;gap:1.5rem;align-items:center;margin:2.5rem 0}
+#ambient-ai .ambient-flow{padding:0;list-style:none;display:grid;gap:.8rem}
+#ambient-ai .ambient-flow li{display:flex;align-items:start;gap:.8rem;border:1px solid var(--border-soft);border-radius:12px;padding:1rem;background:var(--bg-card);position:relative}
+#ambient-ai .ambient-flow li:not(:last-child)::after{content:"";position:absolute;left:1.95rem;top:100%;height:.8rem;border-left:2px dashed var(--cyan);opacity:.7}
+#ambient-ai .ambient-step{flex:none;background:var(--chip-bg);color:var(--cyan);border:1px solid var(--chip-border);width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;font-weight:800}
+#ambient-ai .ambient-flow p{margin:.3rem 0 0;color:var(--text-soft);font-size:.92rem}
+#ambient-ai figure{margin:0;text-align:center}
+#ambient-ai figure img{width:100%;max-width:520px;height:auto;border-radius:14px;border:1px solid var(--border-soft)}
+#ambient-ai figcaption{font-size:.85rem;color:var(--muted)}
+#ambient-ai .ambient-mini{margin:1rem 0;display:grid;gap:.5rem}
+#ambient-ai .ambient-mini div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--border-soft);padding:.65rem 0}
+#ambient-ai .ambient-subhead{margin:2rem 0 1rem}
+#ambient-ai .ambient-demo{margin:2rem 0}
+#ambient-ai .ambient-demo-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+#ambient-ai .ambient-ready{border:1px solid var(--chip-border);background:var(--chip-bg);color:var(--chip-text);padding:.5rem .8rem;border-radius:999px;font-weight:700;font-size:.85rem}
+#ambient-ai .ambient-progress{display:flex;align-items:center;gap:.6rem;margin:1rem 0}
+#ambient-ai progress{flex:1;min-width:40px;accent-color:var(--cyan);height:10px}
+#ambient-ai .ambient-demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem}
+#ambient-ai .ambient-list{display:grid;gap:.5rem}
+#ambient-ai button,#ambient-ai textarea{font:inherit;color:var(--text);border:1px solid var(--border-soft);border-radius:10px;background:var(--btn-bg);padding:.65rem;min-width:0}
+#ambient-ai button{cursor:pointer}
+#ambient-ai button:hover,#ambient-ai button[aria-pressed="true"]{background:var(--hover-bg);border-color:var(--cyan)}
+#ambient-ai button:focus-visible,#ambient-ai textarea:focus-visible,#ambient-ai a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+#ambient-ai button:disabled{opacity:.55;cursor:not-allowed}
+#ambient-ai .ambient-case{text-align:left;display:grid;gap:.3rem}
+#ambient-ai .ambient-case code{font-size:.85rem;color:var(--cyan)}
+#ambient-ai .ambient-state{font-size:.8rem;color:var(--muted)}
+#ambient-ai .ambient-detail{padding:1rem;border:1px solid var(--border-soft);border-radius:12px;min-width:0}
+#ambient-ai .ambient-evidence{padding:.7rem;background:var(--chip-bg);border-radius:8px}
+#ambient-ai textarea{display:block;width:100%;box-sizing:border-box;background:var(--input-bg);margin:.5rem 0;resize:vertical}
+#ambient-ai .ambient-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+#ambient-ai [data-ambient-action="confirm"]{border-color:var(--cyan);font-weight:700}
+#ambient-ai #ambient-feedback{min-height:1.6em;color:var(--text-soft)}
+#ambient-ai #ambient-reset{margin-top:1rem}
+#ambient-ai .ambient-metrics{margin:1.2rem 0}
+#ambient-ai summary{cursor:pointer;font-weight:700}
+#ambient-ai dt{font-weight:700;margin-top:.8rem;color:var(--text-strong)}
+#ambient-ai dd{margin:0;color:var(--text-soft)}
+#ambient-ai .ambient-closing{text-align:center;font-size:clamp(1.25rem,3vw,2rem);font-weight:800;margin:2rem 0;color:var(--cyan)}
+@media(max-width:760px){#ambient-ai .ambient-stages,#ambient-ai .ambient-layout,#ambient-ai .ambient-demo-grid{grid-template-columns:1fr}#ambient-ai .ambient-roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){#ambient-ai .ambient-roadmap{grid-template-columns:1fr}#ambient-ai .ambient-tile,#ambient-ai .ambient-demo{padding:.8rem}}
+@media(prefers-reduced-motion:reduce){#ambient-ai *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:no-preference){#ambient-ai .ambient-flow li::after{animation:ambient-link 2.6s ease-in-out infinite} @keyframes ambient-link{0%,100%{opacity:.35}50%{opacity:1}}}
+</style><script>
+(function(){const langs=["ko","en","ja"];const html=document.documentElement;const qs=new URLSearchParams(location.search);let l="ko",t="dark";
+try{l=localStorage.getItem("moip_lang")||l;t=localStorage.getItem("moip_theme")||t;}catch(e){}
+if(langs.includes(qs.get("lang")))l=qs.get("lang");if(["light","dark"].includes(qs.get("theme")))t=qs.get("theme");if(!langs.includes(l))l="ko";if(!["light","dark"].includes(t))t="dark";
+function apply(){html.lang=l;html.dataset.theme=t;const langButton=document.getElementById("detail-lang"),themeButton=document.getElementById("detail-theme");if(langButton)langButton.textContent=langs.slice(langs.indexOf(l)).concat(langs.slice(0,langs.indexOf(l))).join(" | ").toUpperCase();if(themeButton){themeButton.textContent=t==="dark"?"☀":"☾";themeButton.setAttribute("aria-label",t==="dark"?"Switch to light theme":"Switch to dark theme");}const back=document.getElementById("ambient-back");if(back)back.href="index.html?lang="+l+"&theme="+t+"#card-ambient-ai";try{localStorage.setItem("moip_lang",l);localStorage.setItem("moip_theme",t);}catch(e){}}
+apply();document.addEventListener("DOMContentLoaded",()=>{apply();document.getElementById("detail-lang").addEventListener("click",()=>{l=langs[(langs.indexOf(l)+1)%langs.length];apply();});document.getElementById("detail-theme").addEventListener("click",()=>{t=t==="dark"?"light":"dark";apply();});});})();
+</script></head><body><nav class="ambient-top" aria-label="EQAI"><a id="ambient-back" href="index.html#card-ambient-ai">← EQAI <span class="i18n-block-ko">서비스 허브</span><span class="i18n-block-en">Service Hub</span><span class="i18n-block-ja">サービスハブ</span></a><div><button type="button" id="detail-lang" aria-label="Language toggle">KO | EN | JA</button><button type="button" id="detail-theme" aria-label="Theme toggle">☀</button></div></nav><!-- Ambient AI: future workflow, not a live diagnosis service -->
+<main id="ambient-ai" aria-labelledby="ambient-title">
+<figure class="ambient-poster-intro">
+    <a href="./assets/ambient-ai-poster.webp" target="_blank" rel="noopener" aria-describedby="ambient-poster-caption">
+        <img id="ambient-poster" src="./assets/ambient-ai-poster.webp"
+             alt="Ambient AI 운영 안내 포스터. AI가 먼저 진단하고, 진단관이 검수·확정합니다."
+             width="961" height="1536" loading="eager" fetchpriority="high">
+    </a>
+    <figcaption id="ambient-poster-caption">
+        <span class="i18n-block-ko">포스터 원본 보기 (새 탭) · 진단목록은 예시입니다.</span>
+        <span class="i18n-block-en">Open full-size poster (new tab) · The worklist is illustrative.</span>
+        <span class="i18n-block-ja">ポスターの原寸表示（新しいタブ）・診断一覧は表示例です。</span>
+    </figcaption>
+</figure>
+<div class="section-head"><p class="ambient-kicker">EQAI · AMBIENT AI IN OPERATION · ZERO-PROMPT AI</p><h1 id="ambient-title"><span class="i18n-block-ko">AI가 업무에 내재되는 시대</span><span class="i18n-block-en">Into the workflow</span><span class="i18n-block-ja">AIが業務に組み込まれる時代</span></h1><p class="ambient-slogan"><span class="i18n-block-ko">AI를 사용하는 업무에서, AI가 내재된 업무로.</span><span class="i18n-block-en">From using AI to working with AI embedded in the workflow.</span><span class="i18n-block-ja">AIを使う業務から、AIが組み込まれた業務へ。</span></p><p class="section-lead"><span class="i18n-block-ko">심사품질진단에는 이미 <strong>Ambient AI (Zero-Prompt AI)</strong>가 적용되어 있습니다. 진단대상 배정 후 AI가 진단번호를 자동 인식하여 선행 진단하고, 그 결과가 진단시스템의 진단목록에 자동 탑재됩니다. 진단관은 평소의 업무화면에서 결과를 검수·수정·확정합니다.</span><span class="i18n-block-en"><strong>Ambient AI (Zero-Prompt AI)</strong> is already in use in examination-quality diagnosis. After assignment, AI recognizes the diagnosis ID, performs pre-diagnosis, and embeds the result in the diagnosis worklist. Officers review, revise and confirm it in their regular workspace.</span><span class="i18n-block-ja">審査品質診断ではすでに<strong>Ambient AI（Zero-Prompt AI）</strong>を運用しています。対象割当後、AIが診断番号を自動認識して先行診断し、結果を診断システムの一覧に自動反映します。診断官は通常の業務画面で確認・修正・確定します。</span></p><p class="ambient-notice"><span class="i18n-block-ko">현재 운영 업무 소개 · 아래 공개 체험만 가상 데이터를 사용하며 내부 진단시스템과 연결되지 않습니다.</span><span class="i18n-block-en">Operational workflow overview · Only the public demo uses fictional data and is not connected to the internal diagnosis system.</span><span class="i18n-block-ja">現在の運用紹介・下記の公開デモのみ架空データを使用し、内部診断システムには接続しません。</span></p></div>
+<p class="ambient-notice"><span class="i18n-block-ko">EQAI는 Ambient AI로 진단 흐름을 운영합니다. Agentic AI는 그 안에서 자료를 확보하고 규칙 적용과 근거 확인을 실행합니다.</span><span class="i18n-block-en">EQAI runs the diagnosis workflow with Ambient AI. Within that workflow, agentic AI retrieves documents, applies rules and checks evidence.</span><span class="i18n-block-ja">EQAIはAmbient AIで診断業務を運用します。その中でAgentic AIが資料を取得し、ルールの適用と根拠の確認を行います。</span></p><div class="ambient-stages"><article class="ambient-tile "><small>01 · GENERATIVE AI</small><h3><span class="i18n-block-ko">질문에 답하는 AI</span><span class="i18n-block-en">AI that answers</span><span class="i18n-block-ja">質問に答えるAI</span></h3><p><span class="i18n-block-ko">사람이 질문하고 AI가 답변</span><span class="i18n-block-en">People ask; AI answers.</span><span class="i18n-block-ja">人が質問し、AIが回答</span></p></article><article class="ambient-tile "><small>02 · AGENTIC AI</small><h3><span class="i18n-block-ko">업무를 수행하는 AI</span><span class="i18n-block-en">AI that executes</span><span class="i18n-block-ja">業務を遂行するAI</span></h3><p><span class="i18n-block-ko">사람이 목표를 부여하고 AI가 계획·수행</span><span class="i18n-block-en">People delegate goals; AI plans and executes.</span><span class="i18n-block-ja">人が目標を与え、AIが計画・実行</span></p></article><article class="ambient-tile ambient-target"><small>03 · AMBIENT AI · IN OPERATION</small><h3><span class="i18n-block-ko">업무에 내재된 AI</span><span class="i18n-block-en">AI embedded in work</span><span class="i18n-block-ja">業務に組み込まれたAI</span></h3><p><span class="i18n-block-ko">현재 운영: 진단번호 자동 인식과 선행진단, 자동 탑재, 인간 검수·확정</span><span class="i18n-block-en">In operation: ID recognition, pre-diagnosis, embedded results and human confirmation.</span><span class="i18n-block-ja">運用中：番号認識・先行診断・結果反映・人による確認と確定</span></p></article></div>
+<div class="ambient-layout"><div><h3><span class="i18n-block-ko">진단관이 접속하기 전에 AI가 준비합니다</span><span class="i18n-block-en">AI prepares before the officer signs in</span><span class="i18n-block-ja">診断官のアクセス前にAIが準備します</span></h3><ol class="ambient-flow"><li><span class="ambient-step" aria-hidden="true">1</span><div><strong><span class="i18n-block-ko">진단대상 배정</span><span class="i18n-block-en">Case assignment</span><span class="i18n-block-ja">診断対象の割当</span></strong><p><span class="i18n-block-ko">심사건의 진단번호가 배정됩니다.</span><span class="i18n-block-en">A case is assigned a diagnosis ID.</span><span class="i18n-block-ja">診断番号が割り当てられます。</span></p></div></li><li><span class="ambient-step" aria-hidden="true">2</span><div><strong><span class="i18n-block-ko">진단번호 자동 인식</span><span class="i18n-block-en">Recognize case ID</span><span class="i18n-block-ja">診断番号の自動認識</span></strong><p><span class="i18n-block-ko">진단번호와 출원정보를 연계합니다.</span><span class="i18n-block-en">Link the ID to application records.</span><span class="i18n-block-ja">診断番号と出願情報を連携します。</span></p></div></li><li><span class="ambient-step" aria-hidden="true">3</span><div><strong><span class="i18n-block-ko">AI 자동 사전진단</span><span class="i18n-block-en">AI pre-diagnosis</span><span class="i18n-block-ja">AIによる事前診断</span></strong><p><span class="i18n-block-ko">심사자료·인용문헌 확보, 규칙 적용 및 근거 검증.</span><span class="i18n-block-en">Retrieve examination documents, apply rules and check evidence.</span><span class="i18n-block-ja">審査資料・引用文献を取得し、ルール適用と根拠確認を行います。</span></p></div></li><li><span class="ambient-step" aria-hidden="true">4</span><div><strong><span class="i18n-block-ko">진단결과 자동 탑재</span><span class="i18n-block-en">Embed results</span><span class="i18n-block-ja">診断結果の自動反映</span></strong><p><span class="i18n-block-ko">진단시스템의 목록에 결과와 판단 근거를 탑재합니다.</span><span class="i18n-block-en">Insert results and evidence into the diagnosis worklist.</span><span class="i18n-block-ja">診断システムの一覧に結果と判断根拠を反映します。</span></p></div></li><li><span class="ambient-step" aria-hidden="true">5</span><div><strong><span class="i18n-block-ko">진단관 검수·확정</span><span class="i18n-block-en">Human review & decision</span><span class="i18n-block-ja">診断官による確認・確定</span></strong><p><span class="i18n-block-ko">원문과 근거를 검토하고 필요 시 수정한 뒤 확정합니다.</span><span class="i18n-block-en">Check the evidence, revise if needed and make the final decision.</span><span class="i18n-block-ja">原文と根拠を確認し、必要に応じて修正・確定します。</span></p></div></li></ol></div>
+<div class="ambient-visual">
+<div class="ambient-tile ambient-target"><small>AMBIENT AI · ZERO-PROMPT</small><h3><span class="i18n-block-ko">진단시스템에 진단결과 자동 탑재</span><span class="i18n-block-en">Results embedded in the diagnosis system</span><span class="i18n-block-ja">診断システムへ診断結果を自動反映</span></h3><p><span class="i18n-block-ko">진단번호별 사전진단 결과와 판단 근거가 이미 준비되어 있습니다.</span><span class="i18n-block-en">Pre-diagnosis results and evidence are ready by case ID.</span><span class="i18n-block-ja">診断番号ごとの事前診断結果と根拠が準備されています。</span></p><div class="ambient-mini"><div><code>DEMO-001</code><span><span class="i18n-block-ko">특이사항 없음</span><span class="i18n-block-en">No issues flagged</span><span class="i18n-block-ja">指摘候補なし</span></span></div><div><code>DEMO-002</code><span><span class="i18n-block-ko">OA-14 검토 후보</span><span class="i18n-block-en">OA-14 review candidate</span><span class="i18n-block-ja">OA-14の検討候補</span></span></div><div><code>DEMO-003</code><span><span class="i18n-block-ko">구성대비 검토 필요</span><span class="i18n-block-en">Claim mapping review</span><span class="i18n-block-ja">構成対比の要確認</span></span></div></div><strong><span class="i18n-block-ko">업무 흐름은 그대로, 진단은 더 스마트하게</span><span class="i18n-block-en">Same workflow, smarter diagnosis</span><span class="i18n-block-ja">業務の流れはそのまま、よりスマートな診断</span></strong></div></div></div>
+<h3 class="ambient-subhead"><span class="i18n-block-ko">5대 핵심 원칙</span><span class="i18n-block-en">Five principles</span><span class="i18n-block-ja">5つの原則</span></h3><div class="ambient-principles"><article class="ambient-tile"><small>Zero-Prompt</small><h4><span class="i18n-block-ko">무프롬프트</span><span class="i18n-block-en">No per-case prompt</span><span class="i18n-block-ja">個別プロンプト不要</span></h4><p><span class="i18n-block-ko">사전에 승인된 규칙과 업무 이벤트로 작동합니다.</span><span class="i18n-block-en">Approved rules and work events trigger execution.</span><span class="i18n-block-ja">事前承認されたルールと業務イベントで作動します。</span></p></article><article class="ambient-tile"><small>Proactive Execution</small><h4><span class="i18n-block-ko">선행 수행</span><span class="i18n-block-en">Prepare ahead</span><span class="i18n-block-ja">先行処理</span></h4><p><span class="i18n-block-ko">진단관이 목록을 열기 전 분석을 준비합니다.</span><span class="i18n-block-en">Prepare analysis before the officer opens the worklist.</span><span class="i18n-block-ja">診断官が一覧を開く前に分析を準備します。</span></p></article><article class="ambient-tile"><small>Seamless Integration</small><h4><span class="i18n-block-ko">업무 내재화</span><span class="i18n-block-en">Embedded results</span><span class="i18n-block-ja">業務への組込み</span></h4><p><span class="i18n-block-ko">진단시스템에 진단결과를 자동 탑재합니다.</span><span class="i18n-block-en">Automatically embed results in the diagnosis system.</span><span class="i18n-block-ja">診断結果を診断システムに自動反映します。</span></p></article><article class="ambient-tile"><small>Evidence-Based Intelligence</small><h4><span class="i18n-block-ko">검증 가능한 지능</span><span class="i18n-block-en">Traceable evidence</span><span class="i18n-block-ja">検証可能な根拠</span></h4><p><span class="i18n-block-ko">원문·규칙 버전·근거 위치와 불확실성을 확인할 수 있어야 합니다.</span><span class="i18n-block-en">Original documents, rule versions, evidence locations and uncertainty must be traceable.</span><span class="i18n-block-ja">原文、ルール版、根拠箇所、不確実性を追跡可能にします。</span></p></article><article class="ambient-tile"><small>Human-in-the-Loop</small><h4><span class="i18n-block-ko">인간 판단권</span><span class="i18n-block-en">Human authority</span><span class="i18n-block-ja">人による最終判断</span></h4><p><span class="i18n-block-ko">AI는 후보를 제시하며 진단관이 수정·보류·확정합니다.</span><span class="i18n-block-en">AI proposes; the officer may revise, defer or confirm.</span><span class="i18n-block-ja">AIは候補を提示し、診断官が修正・保留・確定します。</span></p></article></div>
+<div id="ambient-demo" class="ambient-demo"><div class="ambient-demo-heading"><div><small>INTERACTIVE DEMO · SIMULATION</small><h3><span class="i18n-block-ko">공개용 가상 진단 체험</span><span class="i18n-block-en">Public demo with fictional cases</span><span class="i18n-block-ja">架空事例による公開デモ</span></h3></div><span class="ambient-ready"><span class="i18n-block-ko">사전진단 5/5 준비</span><span class="i18n-block-en">5/5 pre-diagnoses ready</span><span class="i18n-block-ja">事前診断5/5準備済み</span></span></div>
+<p><span class="i18n-block-ko">AI에게 지시하지 않고 진단번호를 선택해 보세요. 결과는 이미 준비되어 있습니다.</span><span class="i18n-block-en">Select a case ID without instructing AI. The results are already prepared.</span><span class="i18n-block-ja">AIに指示せず診断番号を選んでください。結果はすでに準備されています。</span></p>
+<div class="ambient-progress"><progress id="ambient-progress" value="0" max="5" aria-label="Reviewed cases"></progress><span id="ambient-count" aria-live="polite">0 / 5</span> <span class="i18n-block-ko">확정</span><span class="i18n-block-en">confirmed</span><span class="i18n-block-ja">確定</span></div>
+<div class="ambient-demo-grid"><div class="ambient-list" aria-label="Demo case list"><button type="button" class="ambient-case" data-ambient-case="0" aria-pressed="true" ><code>DEMO-001</code><strong><span class="i18n-block-ko">특이사항 없음</span><span class="i18n-block-en">No issues flagged</span><span class="i18n-block-ja">指摘候補なし</span></strong><span class="ambient-state"><span class="i18n-block-ko">검수 대기</span><span class="i18n-block-en">Awaiting review</span><span class="i18n-block-ja">確認待ち</span></span></button><button type="button" class="ambient-case" data-ambient-case="1" aria-pressed="false" ><code>DEMO-002</code><strong><span class="i18n-block-ko">OA-14 검토 후보</span><span class="i18n-block-en">OA-14 review candidate</span><span class="i18n-block-ja">OA-14の検討候補</span></strong><span class="ambient-state"><span class="i18n-block-ko">검수 대기</span><span class="i18n-block-en">Awaiting review</span><span class="i18n-block-ja">確認待ち</span></span></button><button type="button" class="ambient-case" data-ambient-case="2" aria-pressed="false" ><code>DEMO-003</code><strong><span class="i18n-block-ko">구성대비 검토 필요</span><span class="i18n-block-en">Claim mapping review</span><span class="i18n-block-ja">構成対比の要確認</span></strong><span class="ambient-state"><span class="i18n-block-ko">검수 대기</span><span class="i18n-block-en">Awaiting review</span><span class="i18n-block-ja">確認待ち</span></span></button><button type="button" class="ambient-case" data-ambient-case="3" aria-pressed="false" ><code>DEMO-004</code><strong><span class="i18n-block-ko">근거 부족 · 판단 보류</span><span class="i18n-block-en">Insufficient evidence · defer</span><span class="i18n-block-ja">根拠不足・判断保留</span></strong><span class="ambient-state"><span class="i18n-block-ko">검수 대기</span><span class="i18n-block-en">Awaiting review</span><span class="i18n-block-ja">確認待ち</span></span></button><button type="button" class="ambient-case" data-ambient-case="4" aria-pressed="false" ><code>DEMO-005</code><strong><span class="i18n-block-ko">진보성 검토 필요</span><span class="i18n-block-en">Inventive step review</span><span class="i18n-block-ja">進歩性の要確認</span></strong><span class="ambient-state"><span class="i18n-block-ko">검수 대기</span><span class="i18n-block-en">Awaiting review</span><span class="i18n-block-ja">確認待ち</span></span></button></div>
+<div class="ambient-detail"><h4 id="ambient-case-id">DEMO-001</h4><div data-ambient-detail="0" ><h4><span class="i18n-block-ko">특이사항 없음</span><span class="i18n-block-en">No issues flagged</span><span class="i18n-block-ja">指摘候補なし</span></h4><p><span class="i18n-block-ko">가상 자료의 구성대비와 거절이유를 확인하는 예시입니다. 실제 적정 판단이 아닙니다.</span><span class="i18n-block-en">Illustrates checking claim mapping and refusal reasoning. Not a real finding.</span><span class="i18n-block-ja">構成対比と拒絶理由の確認例です。実際の判断ではありません。</span></p><p class="ambient-evidence"><strong><span class="i18n-block-ko">근거 위치 (가상)</span><span class="i18n-block-en">Evidence location (fictional)</span><span class="i18n-block-ja">根拠箇所（架空）</span></strong><br><span class="i18n-block-ko">청구항 1 · 가상 통지서 2쪽</span><span class="i18n-block-en">Claim 1 · fictional notice p.2</span><span class="i18n-block-ja">請求項1・架空の通知書2頁</span></p></div><div data-ambient-detail="1" hidden><h4><span class="i18n-block-ko">OA-14 검토 후보</span><span class="i18n-block-en">OA-14 review candidate</span><span class="i18n-block-ja">OA-14の検討候補</span></h4><p><span class="i18n-block-ko">동일·차이 표기가 결론과 어긋날 가능성이 있습니다. 통지 당시 청구항과 인용발명 원문을 먼저 대조하며, 근거 미확보 시 확정하지 않습니다.</span><span class="i18n-block-en">Possible inconsistency in identity/difference notation. Compare the claims at notice and cited original; defer if evidence is missing.</span><span class="i18n-block-ja">同一・相違の記載と結論に不整合の可能性。通知時の請求項と引用文献原文を対比し、根拠不足なら保留します。</span></p><p class="ambient-evidence"><strong><span class="i18n-block-ko">근거 위치 (가상)</span><span class="i18n-block-en">Evidence location (fictional)</span><span class="i18n-block-ja">根拠箇所（架空）</span></strong><br><span class="i18n-block-ko">가상 통지서 3쪽 · 가상 인용문헌 A</span><span class="i18n-block-en">Fictional notice p.3 · fictional reference A</span><span class="i18n-block-ja">架空の通知書3頁・架空の引用文献A</span></p></div><div data-ambient-detail="2" hidden><h4><span class="i18n-block-ko">구성대비 검토 필요</span><span class="i18n-block-en">Claim mapping review</span><span class="i18n-block-ja">構成対比の要確認</span></h4><p><span class="i18n-block-ko">대응 구성의 근거 위치가 충분한지 추가 확인합니다.</span><span class="i18n-block-en">Check whether the cited support for mapped features is sufficient.</span><span class="i18n-block-ja">対応構成の根拠箇所が十分か追加確認します。</span></p><p class="ambient-evidence"><strong><span class="i18n-block-ko">근거 위치 (가상)</span><span class="i18n-block-en">Evidence location (fictional)</span><span class="i18n-block-ja">根拠箇所（架空）</span></strong><br><span class="i18n-block-ko">청구항 2 · 가상 인용문헌 B</span><span class="i18n-block-en">Claim 2 · fictional reference B</span><span class="i18n-block-ja">請求項2・架空の引用文献B</span></p></div><div data-ambient-detail="3" hidden><h4><span class="i18n-block-ko">근거 부족 · 판단 보류</span><span class="i18n-block-en">Insufficient evidence · defer</span><span class="i18n-block-ja">根拠不足・判断保留</span></h4><p><span class="i18n-block-ko">가상 인용문헌 원문이 누락되어 확정 코드를 보류합니다.</span><span class="i18n-block-en">The fictional cited original is missing; defer assigning a final code.</span><span class="i18n-block-ja">架空の引用文献原文が欠けているため、確定コードを保留します。</span></p><p class="ambient-evidence"><strong><span class="i18n-block-ko">근거 위치 (가상)</span><span class="i18n-block-en">Evidence location (fictional)</span><span class="i18n-block-ja">根拠箇所（架空）</span></strong><br><span class="i18n-block-ko">원문 미확보</span><span class="i18n-block-en">Original unavailable</span><span class="i18n-block-ja">原文未取得</span></p></div><div data-ambient-detail="4" hidden><h4><span class="i18n-block-ko">진보성 검토 필요</span><span class="i18n-block-en">Inventive step review</span><span class="i18n-block-ja">進歩性の要確認</span></h4><p><span class="i18n-block-ko">실제 차이점 및 통지서의 차이 극복·결합 근거를 검토하는 예시입니다.</span><span class="i18n-block-en">Illustrates review of actual differences and the stated rationale for overcoming or combining them.</span><span class="i18n-block-ja">実際の相違点と通知書の相違克服・組合せの根拠を検討する例です。</span></p><p class="ambient-evidence"><strong><span class="i18n-block-ko">근거 위치 (가상)</span><span class="i18n-block-en">Evidence location (fictional)</span><span class="i18n-block-ja">根拠箇所（架空）</span></strong><br><span class="i18n-block-ko">청구항 1 · 가상 통지서 4쪽</span><span class="i18n-block-en">Claim 1 · fictional notice p.4</span><span class="i18n-block-ja">請求項1・架空の通知書4頁</span></p></div>
+<label for="ambient-note"><span class="i18n-block-ko">검수 의견 · 수정 또는 보류 사유</span><span class="i18n-block-en">Review note · correction or deferral reason</span><span class="i18n-block-ja">確認意見・修正または保留理由</span></label><textarea id="ambient-note" rows="3" maxlength="500" autocomplete="off"></textarea><div class="ambient-actions"><button type="button" data-ambient-action="defer"><span class="i18n-block-ko">추가 검토·보류</span><span class="i18n-block-en">Defer for review</span><span class="i18n-block-ja">追加確認・保留</span></button><button type="button" data-ambient-action="revise"><span class="i18n-block-ko">수정 기록</span><span class="i18n-block-en">Record revision</span><span class="i18n-block-ja">修正を記録</span></button><button type="button" data-ambient-action="confirm"><span class="i18n-block-ko">검수·확정</span><span class="i18n-block-en">Review & confirm</span><span class="i18n-block-ja">確認・確定</span></button></div><p id="ambient-feedback" role="status" aria-live="polite"></p></div></div>
+<button type="button" id="ambient-reset"><span class="i18n-block-ko">체험 초기화</span><span class="i18n-block-en">Reset demo</span><span class="i18n-block-ja">デモをリセット</span></button><p class="ambient-notice"><span class="i18n-block-ko">모든 번호와 근거는 가상입니다. 의견과 상태는 현재 페이지 메모리에만 유지되며 외부에 전송되지 않습니다. 실제 자료가 부족하면 확정하지 않습니다.</span><span class="i18n-block-en">All IDs and evidence are fictional. Notes and states stay in this page's memory and are not transmitted. Missing evidence blocks confirmation.</span><span class="i18n-block-ja">番号と根拠はすべて架空です。意見と状態はページ内メモリにのみ保持され、外部送信しません。根拠不足の場合は確定できません。</span></p></div>
+<h3 class="ambient-subhead"><span class="i18n-block-ko">현재 운영과 지속적인 개선</span><span class="i18n-block-en">In operation and continuous improvement</span><span class="i18n-block-ja">現在の運用と継続的改善</span></h3><p><span class="i18n-block-ko">기본 Ambient AI 업무 흐름은 이미 운영 중입니다. 향후 개발은 운영 안정화와 진단 품질 향상에 집중합니다.</span><span class="i18n-block-en">The core Ambient AI workflow is already in operation. Future development focuses on reliability and diagnosis quality.</span><span class="i18n-block-ja">基本のAmbient AI業務フローはすでに運用中です。今後は安定化と診断品質向上に注力します。</span></p><div class="ambient-roadmap"><article class="ambient-tile ambient-target"><small>NOW</small><h4><span class="i18n-block-ko">현재 운영 · 업무 내재화</span><span class="i18n-block-en">In operation · embedded workflow</span><span class="i18n-block-ja">現在運用中・業務への組込み</span></h4><ul class="effect-list"><li><span class="i18n-block-ko">진단번호 자동 인식 → AI 사전진단 → 진단결과 자동 탑재 → 진단관 검수·확정</span><span class="i18n-block-en">Recognize case IDs → pre-diagnose → embed results → human review and confirmation</span><span class="i18n-block-ja">診断番号の自動認識 → AI事前診断 → 結果の自動反映 → 診断官の確認・確定</span></li><li><span class="i18n-block-ko">진단관의 개별 AI 호출·프롬프트 입력 없이 일상 업무에서 결과를 이용</span><span class="i18n-block-en">Results in the daily workflow without per-case AI invocation or prompting</span><span class="i18n-block-ja">個別のAI呼出しやプロンプト入力なしで通常業務に結果を利用</span></li></ul></article><article class="ambient-tile"><small>NEAR</small><h4><span class="i18n-block-ko">단기 · 운영 안정성과 검증 강화</span><span class="i18n-block-en">Near term · reliability and verification</span><span class="i18n-block-ja">短期・運用安定性と検証の強化</span></h4><ul class="effect-list"><li><span class="i18n-block-ko">자료 확보 실패·중복 처리·재처리 등 예외 관리와 자동 탑재 안정성 강화</span><span class="i18n-block-en">Improve exception handling, retries, deduplication and reliable result integration</span><span class="i18n-block-ja">資料取得失敗・重複・再処理などの例外管理と結果反映の安定性を強化</span></li><li><span class="i18n-block-ko">원문·인용 위치·진단규칙 버전의 추적성 및 검수 이력 강화</span><span class="i18n-block-en">Strengthen traceability of documents, citations, rule versions and review history</span><span class="i18n-block-ja">原文・引用箇所・診断ルール版の追跡性と確認履歴を強化</span></li><li><span class="i18n-block-ko">사전진단 준비율·진단관 수정률·근거 충실성·검수시간 등 평가 지표 정비</span><span class="i18n-block-en">Refine readiness, correction rate, grounding and review-time metrics</span><span class="i18n-block-ja">事前診断準備率・修正率・根拠忠実性・確認時間の指標を整備</span></li></ul></article><article class="ambient-tile"><small>MID</small><h4><span class="i18n-block-ko">중기 · 진단 정밀도와 피드백 개선</span><span class="i18n-block-en">Mid term · precision and feedback</span><span class="i18n-block-ja">中期・診断精度とフィードバックの改善</span></h4><ul class="effect-list"><li><span class="i18n-block-ko">Hybrid / Graph RAG 및 규칙·LLM 결합을 고도화하여 진단 근거와 설명력 향상</span><span class="i18n-block-en">Improve hybrid/graph retrieval and rule–LLM integration for evidence and explainability</span><span class="i18n-block-ja">Hybrid／Graph RAGとルール・LLM連携を高度化し、根拠と説明力を向上</span></li><li><span class="i18n-block-ko">진단관 검수·수정 사례를 평가셋에 반영하고 검증·승인을 거쳐 규칙 개선</span><span class="i18n-block-en">Use review and correction cases in evaluation sets; improve rules through verification and approval</span><span class="i18n-block-ja">確認・修正事例を評価セットに反映し、検証・承認を経てルールを改善</span></li><li><span class="i18n-block-ko">상표·디자인 등 다른 업무로의 적용 확대는 분야별 검증 후 추진</span><span class="i18n-block-en">Expand to other domains such as trademark and design after domain-specific validation</span><span class="i18n-block-ja">商標・意匠等への適用拡大は分野別検証後に推進</span></li></ul></article><article class="ambient-tile"><small>LONG</small><h4><span class="i18n-block-ko">장기 · 신뢰 가능한 업무 내재화 확장</span><span class="i18n-block-en">Long term · trustworthy embedded intelligence</span><span class="i18n-block-ja">長期・信頼できる業務内蔵型AIの拡張</span></h4><ul class="effect-list"><li><span class="i18n-block-ko">권한·감사·개인정보 보호와 모델 변경 검증 등 운영 거버넌스 강화</span><span class="i18n-block-en">Strengthen permissions, auditing, privacy and model-change validation</span><span class="i18n-block-ja">権限・監査・個人情報保護・モデル変更検証等の運用ガバナンスを強化</span></li><li><span class="i18n-block-ko">검증된 진단 기능과 업무 연계를 확대하되 최종 판단권은 진단관에게 유지</span><span class="i18n-block-en">Expand validated capabilities and workflow integration while preserving human decision authority</span><span class="i18n-block-ja">検証済み機能と業務連携を拡張しつつ最終判断権を診断官に維持</span></li></ul></article></div>
+<details class="ambient-metrics"><summary><span class="i18n-block-ko">운영 성과 평가 지표 (제안)</span><span class="i18n-block-en">Operational evaluation metrics (proposed)</span><span class="i18n-block-ja">運用評価指標（提案）</span></summary><dl><dt>Zero-Prompt Rate</dt><dd><span class="i18n-block-ko">별도 지시 없이 시작된 진단 비율</span><span class="i18n-block-en">Share initiated without per-case instructions</span><span class="i18n-block-ja">個別指示なしで開始した診断の割合</span></dd><dt>Ready-Before-Review Rate</dt><dd><span class="i18n-block-ko">첫 검수 전 준비가 끝난 비율</span><span class="i18n-block-en">Share ready before first review</span><span class="i18n-block-ja">初回確認前の準備完了率</span></dd><dt>Human Intervention Rate</dt><dd><span class="i18n-block-ko">사전진단 중 예외 개입 필요 비율</span><span class="i18n-block-en">Share requiring exception handling during pre-diagnosis</span><span class="i18n-block-ja">事前診断中の例外介入率</span></dd><dt>Correction Rate</dt><dd><span class="i18n-block-ko">검수 중 AI 후보 수정 비율</span><span class="i18n-block-en">Share of AI proposals revised during review</span><span class="i18n-block-ja">確認時のAI候補修正率</span></dd><dt>Review Time Reduction</dt><dd><span class="i18n-block-ko">기존 대비 검수시간 단축</span><span class="i18n-block-en">Review time reduction versus baseline</span><span class="i18n-block-ja">従来比の確認時間短縮</span></dd><dt>Evidence Traceability</dt><dd><span class="i18n-block-ko">원문·규칙·근거를 추적할 수 있는 비율</span><span class="i18n-block-en">Share with traceable documents, rules and evidence</span><span class="i18n-block-ja">原文・ルール・根拠の追跡可能率</span></dd></dl></details>
+<p class="ambient-closing"><span class="i18n-block-ko">AI는 업무 속으로, 인간은 전문성 속으로.</span><span class="i18n-block-en">Beyond the prompt. Into the workflow.</span><span class="i18n-block-ja">AIは業務の中へ、人は専門性へ。</span></p>
+</main><footer class="ambient-footer">EQAI · Ambient AI (Zero-Prompt AI) · <span class="i18n-block-ko">운영 업무 소개 및 공개용 가상 체험</span><span class="i18n-block-en">Operational workflow overview and fictional public demo</span><span class="i18n-block-ja">運用紹介・公開用架空デモ</span></footer><script id="ambient-script">
+(function(){
+"use strict";
+const root=document.getElementById("ambient-ai");if(!root)return;
+const buttons=Array.from(root.querySelectorAll("[data-ambient-case]")), panels=Array.from(root.querySelectorAll("[data-ambient-detail]")), note=root.querySelector("#ambient-note"), feedback=root.querySelector("#ambient-feedback"), confirm=root.querySelector('[data-ambient-action="confirm"]');
+const strings={pending:["검수 대기","Awaiting review","確認待ち"],defer:["추가 검토·보류","Deferred","追加確認・保留"],revise:["수정 기록","Revision recorded","修正記録済み"],confirm:["확정","Confirmed","確定"],needNote:["수정 또는 보류 사유를 입력하세요.","Enter a reason for revision or deferral.","修正または保留理由を入力してください。"],missing:["원문 미확보: 확정할 수 없습니다.","Original unavailable: confirmation is blocked.","原文未取得のため確定できません。"]};
+let selected=0,states=buttons.map(()=> "pending"),notes=buttons.map(()=> ""),message="";
+const lang=()=>Math.max(0,["ko","en","ja"].indexOf(document.documentElement.lang));
+function render(){
+ buttons.forEach((b,j)=>{b.setAttribute("aria-pressed",String(j===selected));b.querySelector(".ambient-state").textContent=strings[states[j]][lang()];panels[j].hidden=j!==selected;});
+ root.querySelector("#ambient-case-id").textContent=buttons[selected].querySelector("code").textContent;
+ note.value=notes[selected];confirm.disabled=selected===3||states[selected]==="confirm";
+ const count=states.filter(x=>x==="confirm").length;root.querySelector("#ambient-progress").value=count;root.querySelector("#ambient-count").textContent=count+" / 5";
+ feedback.textContent=message?strings[message][lang()]:"";
+}
+buttons.forEach((b,j)=>b.addEventListener("click",()=>{notes[selected]=note.value;selected=j;message=selected===3?"missing":"";render();}));
+note.addEventListener("input",()=>{notes[selected]=note.value;});
+root.querySelectorAll("[data-ambient-action]").forEach(b=>b.addEventListener("click",()=>{const action=b.dataset.ambientAction;notes[selected]=note.value;if(action==="confirm"&&selected===3){message="missing";render();return;}if((action==="revise"||action==="defer")&&!notes[selected].trim()){message="needNote";render();note.focus();return;}states[selected]=action;message=action;render();}));
+root.querySelector("#ambient-reset").addEventListener("click",()=>{selected=0;states=buttons.map(()=> "pending");notes=buttons.map(()=> "");message="";render();});
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+render();
+})();
+</script></body></html>
