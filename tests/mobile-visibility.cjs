@@ -63,7 +63,7 @@ async function readable(card) {
 
 async function allCards(page) {
     const cards = page.locator('.service-card');
-    assert.equal(await cards.count(), 19);
+    assert.equal(await cards.count(), 21);
     for (const card of await cards.all()) await readable(card);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'No horizontal overflow');
 }
@@ -101,13 +101,13 @@ async function screenshot(page, name) {
             page.on('requestfailed', request => failed.push(request.url()));
             page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) failed.push(response.url()); });
             await page.goto(base + '/');
-            assert.equal(await page.locator('#serviceGrid .service-card').count(), 15);
+            assert.equal(await page.locator('#serviceGrid .service-card').count(), 17);
             assert.equal(await page.locator('#researchGrid .research-card').count(), 4);
             await page.evaluate(() => { location.hash = 'services'; });
             await settled(page);
             await readable(page.locator('#serviceGrid .service-card').first());
             await allCards(page);
-            console.log('PASS', name, 'normal-motion initial visit, service anchor and all 19 cards/ancestors/images');
+            console.log('PASS', name, 'normal-motion initial visit, service anchor and all 21 cards/ancestors/images');
 
             for (const lang of ['ko', 'en', 'ja']) {
                 while (await page.getAttribute('html', 'lang') !== lang) await page.locator('#langToggle').click();
@@ -117,6 +117,9 @@ async function screenshot(page, name) {
                     await page.locator('#serviceSearch').fill('skill');
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
                     await readable(page.locator('.service-card[href="https://skill.inwardis.chatgpt.site/"]'));
+                    await page.locator('#serviceSearch').fill('진단기준');
+                    assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
+                    await readable(page.locator('#card-diagnosis-criteria-archive'));
                     assert.equal(await page.locator('#research').isVisible(), false);
                     await page.locator('[data-filter="daily"]').click();
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 0);
@@ -161,13 +164,13 @@ async function screenshot(page, name) {
                 await page.locator('#siteNav a[href="#services"]').click();
                 assert.equal(await page.locator('#navToggle').getAttribute('aria-expanded'), 'false');
             }
-            const card = page.locator('#serviceGrid .service-card').first();
+            const card = page.locator('#card-diagnosis-criteria-archive');
             await card.focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
             assert.equal(await card.evaluate(e => e === document.activeElement && getComputedStyle(e).outlineStyle === 'solid'), true);
             assert.equal(await card.getAttribute('rel'), 'noopener noreferrer');
             const opened = page.waitForEvent('popup'); await page.keyboard.press('Enter');
             const popup = await opened; await popup.waitForLoadState();
-            assert.equal(popup.url(), new URL(await card.getAttribute('href')).href); await popup.close();
+            assert.equal(popup.url(), 'https://eqrules.moip.ai.kr/'); await popup.close();
             assert.deepEqual(errors, []); assert.deepEqual(failed, []);
             console.log('PASS', name, '6 language/theme combinations, filters, anchors, reload, history, resize, tab return, keyboard, no local errors');
             await context.close();
@@ -184,11 +187,11 @@ async function screenshot(page, name) {
         const match = await links.evaluateAll(stars => stars.every(star =>
             star.getAttribute('aria-label') === document.querySelector(star.hash).querySelector('.card-title').textContent
         ));
-        assert.equal(await links.count(), 19);
+        assert.equal(await links.count(), 21);
         assert.equal(match, true);
         const headline = page.locator('.main-title');
         assert.equal(await headline.textContent(), 'Examination Quality AI');
-        assert.equal(await page.locator('.hero-principles > span').count(), 2);
+        assert.equal(await page.locator('.hero-principles > span').count(), 3);
         assert.equal(await page.locator('.hero a:not(.constellation-star)').count(), 0);
         assert.equal(await page.locator('.section-head h2[data-title-reveal]').count(), 5);
         const marker = links.first();
@@ -210,6 +213,22 @@ async function screenshot(page, name) {
             return [rect.top - thumb.top, thumb.right - rect.right];
         }), [10, 10]);
         assert.equal(await badge.textContent(), '신규');
+        const archive = page.locator('#card-diagnosis-criteria-archive');
+        assert.deepEqual(await archive.evaluate(element => [element.previousElementSibling.id, element.nextElementSibling.id]), ['card-cases', 'card-marie-control']);
+        assert.equal(await archive.locator('.card-title').textContent(), '진단기준 아카이브');
+        assert.equal(await archive.locator('.chip').textContent(), '진단관');
+        assert.deepEqual(await archive.locator('img').evaluate(async img => {
+            img.loading = 'eager';
+            await img.decode();
+            return [img.naturalWidth, img.naturalHeight];
+        }), [1280, 720]);
+        const archiveBadge = archive.locator('.badge-live');
+        assert.equal(await archiveBadge.textContent(), '운영 중');
+        assert.deepEqual(await archiveBadge.evaluate(element => {
+            const rect = element.getBoundingClientRect();
+            const thumb = element.parentElement.getBoundingClientRect();
+            return [rect.top - thumb.top, thumb.right - rect.right];
+        }), [10, 10]);
         assert.equal(await noema.getAttribute('href'), 'https://creative-lab.moip.ai.kr/');
         // Use a bitmap crop around the word, excluding the independently twinkling background.
         const letterDensity = () => hero.evaluate(canvas => {
