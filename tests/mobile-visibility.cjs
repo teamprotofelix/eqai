@@ -63,7 +63,7 @@ async function readable(card) {
 
 async function allCards(page) {
     const cards = page.locator('.service-card');
-    assert.equal(await cards.count(), 21);
+    assert.equal(await cards.count(), 22);
     for (const card of await cards.all()) await readable(card);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'No horizontal overflow');
 }
@@ -101,13 +101,13 @@ async function screenshot(page, name) {
             page.on('requestfailed', request => failed.push(request.url()));
             page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) failed.push(response.url()); });
             await page.goto(base + '/');
-            assert.equal(await page.locator('#serviceGrid .service-card').count(), 17);
+            assert.equal(await page.locator('#serviceGrid .service-card').count(), 18);
             assert.equal(await page.locator('#researchGrid .research-card').count(), 4);
             await page.evaluate(() => { location.hash = 'services'; });
             await settled(page);
             await readable(page.locator('#serviceGrid .service-card').first());
             await allCards(page);
-            console.log('PASS', name, 'normal-motion initial visit, service anchor and all 21 cards/ancestors/images');
+            console.log('PASS', name, 'normal-motion initial visit, service anchor and all 22 cards/ancestors/images');
 
             for (const lang of ['ko', 'en', 'ja']) {
                 while (await page.getAttribute('html', 'lang') !== lang) await page.locator('#langToggle').click();
@@ -120,6 +120,9 @@ async function screenshot(page, name) {
                     await page.locator('#serviceSearch').fill('진단기준');
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
                     await readable(page.locator('#card-diagnosis-criteria-archive'));
+                    await page.locator('#serviceSearch').fill('설문조사');
+                    assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
+                    await readable(page.locator('#card-ai-quality-survey'));
                     assert.equal(await page.locator('#research').isVisible(), false);
                     await page.locator('[data-filter="daily"]').click();
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 0);
@@ -171,6 +174,12 @@ async function screenshot(page, name) {
             const opened = page.waitForEvent('popup'); await page.keyboard.press('Enter');
             const popup = await opened; await popup.waitForLoadState();
             assert.equal(popup.url(), 'https://eqrules.moip.ai.kr/'); await popup.close();
+            const survey = page.locator('#card-ai-quality-survey');
+            await survey.focus();
+            assert.equal(await survey.getAttribute('rel'), 'noopener noreferrer');
+            const surveyOpened = page.waitForEvent('popup'); await page.keyboard.press('Enter');
+            const surveyPopup = await surveyOpened; await surveyPopup.waitForLoadState();
+            assert.equal(surveyPopup.url(), 'https://query.eqai-6414.chatgpt.site/'); await surveyPopup.close();
             assert.deepEqual(errors, []); assert.deepEqual(failed, []);
             console.log('PASS', name, '6 language/theme combinations, filters, anchors, reload, history, resize, tab return, keyboard, no local errors');
             await context.close();
@@ -187,7 +196,7 @@ async function screenshot(page, name) {
         const match = await links.evaluateAll(stars => stars.every(star =>
             star.getAttribute('aria-label') === document.querySelector(star.hash).querySelector('.card-title').textContent
         ));
-        assert.equal(await links.count(), 21);
+        assert.equal(await links.count(), 22);
         assert.equal(match, true);
         const headline = page.locator('.main-title');
         assert.equal(await headline.textContent(), 'Examination Quality AI');
@@ -214,7 +223,7 @@ async function screenshot(page, name) {
         }), [10, 10]);
         assert.equal(await badge.textContent(), '신규');
         const archive = page.locator('#card-diagnosis-criteria-archive');
-        assert.deepEqual(await archive.evaluate(element => [element.previousElementSibling.id, element.nextElementSibling.id]), ['card-cases', 'card-marie-control']);
+        assert.deepEqual(await archive.evaluate(element => [element.previousElementSibling.id, element.nextElementSibling.id]), ['card-cases', 'card-ai-quality-survey']);
         assert.equal(await archive.locator('.card-title').textContent(), '진단기준 아카이브');
         assert.equal(await archive.locator('.chip').textContent(), '진단관');
         assert.deepEqual(await archive.locator('img').evaluate(async img => {
@@ -229,6 +238,17 @@ async function screenshot(page, name) {
             const thumb = element.parentElement.getBoundingClientRect();
             return [rect.top - thumb.top, thumb.right - rect.right];
         }), [10, 10]);
+        const survey = page.locator('#card-ai-quality-survey');
+        assert.equal(await survey.evaluate(element => element.nextElementSibling.id), 'card-marie-control');
+        assert.equal(await survey.locator('.card-title').textContent(), 'AI 품질진단 시스템 설문조사');
+        assert.equal(await survey.locator('.chip').textContent(), '진단관');
+        const surveyBadge = survey.locator('.badge-live');
+        assert.equal(await surveyBadge.textContent(), '운영 중');
+        assert.deepEqual(await surveyBadge.evaluate(element => {
+            const rect = element.getBoundingClientRect();
+            const thumb = element.parentElement.getBoundingClientRect();
+            return [rect.top - thumb.top, thumb.right - rect.right, getComputedStyle(element).backgroundColor];
+        }), [10, 10, 'rgba(16, 185, 129, 0.9)']);
         assert.equal(await noema.getAttribute('href'), 'https://creative-lab.moip.ai.kr/');
         // Use a bitmap crop around the word, excluding the independently twinkling background.
         const letterDensity = () => hero.evaluate(canvas => {
