@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'eqai-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const SHELL_URLS = new Set([
   './',
   './index.html',
@@ -7,9 +7,9 @@ const SHELL_URLS = new Set([
   './cosmos.js',
   './thought-experiment.js',
   './manifest.json',
-  './icons/eqai-icon-180.png',
-  './icons/eqai-icon-192.png',
-  './icons/eqai-icon-512.png'
+  './icons/eqai-icon-180.png?v=2',
+  './icons/eqai-icon-192.png?v=2',
+  './icons/eqai-icon-512.png?v=2'
 ].map(path => new URL(path, self.registration.scope).href));
 
 self.addEventListener('install', event => {
