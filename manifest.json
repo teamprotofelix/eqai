@@ -1,31 +1,26 @@
 {
-  "name": "Connect to Futures",
-  "short_name": "AI Futures",
-  "description": "미래를 연결하는 지능의 공간 - 우주적 AI 경험",
-  "start_url": "/",
+  "name": "심사품질",
+  "short_name": "심사품질",
+  "lang": "ko",
+  "description": "특허·상표·디자인 심사품질 AI 서비스 허브",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "theme_color": "#0a0a1f",
   "background_color": "#05050f",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "icons/eqai-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icons/eqai-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "screenshot1.png",
-      "sizes": "1080x1920",
-      "type": "image/png"
+      "purpose": "any"
     }
   ]
 }
