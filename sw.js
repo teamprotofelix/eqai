@@ -1,11 +1,10 @@
 const CACHE_PREFIX = 'eqai-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v2';
+const CACHE_NAME = CACHE_PREFIX + 'v3';
 const SHELL_URLS = new Set([
   './',
   './index.html',
   './cosmos.css',
   './cosmos.js',
-  './thought-experiment.js',
   './manifest.json',
   './icons/eqai-icon-180.png?v=2',
   './icons/eqai-icon-192.png?v=2',

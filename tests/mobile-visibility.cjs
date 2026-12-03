@@ -63,7 +63,7 @@ async function readable(card) {
 
 async function allCards(page) {
     const cards = page.locator('.service-card');
-    assert.equal(await cards.count(), 22);
+    assert.equal(await cards.count(), 23);
     for (const card of await cards.all()) await readable(card);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'No horizontal overflow');
 }
@@ -101,13 +101,13 @@ async function screenshot(page, name) {
             page.on('requestfailed', request => failed.push(request.url()));
             page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) failed.push(response.url()); });
             await page.goto(base + '/');
-            assert.equal(await page.locator('#serviceGrid .service-card').count(), 18);
+            assert.equal(await page.locator('#serviceGrid .service-card').count(), 19);
             assert.equal(await page.locator('#researchGrid .research-card').count(), 4);
             await page.evaluate(() => { location.hash = 'services'; });
             await settled(page);
             await readable(page.locator('#serviceGrid .service-card').first());
             await allCards(page);
-            console.log('PASS', name, 'normal-motion initial visit, service anchor and all 22 cards/ancestors/images');
+            console.log('PASS', name, 'normal-motion initial visit, service anchor and all 23 cards/ancestors/images');
 
             for (const lang of ['ko', 'en', 'ja']) {
                 while (await page.getAttribute('html', 'lang') !== lang) await page.locator('#langToggle').click();
@@ -120,6 +120,9 @@ async function screenshot(page, name) {
                     await page.locator('#serviceSearch').fill('진단기준');
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
                     await readable(page.locator('#card-diagnosis-criteria-archive'));
+                    await page.locator('#serviceSearch').fill('진단시트');
+                    assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
+                    await readable(page.locator('#card-diagnosis-sheet'));
                     await page.locator('#serviceSearch').fill('설문조사');
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
                     await readable(page.locator('#card-ai-quality-survey'));
@@ -196,7 +199,7 @@ async function screenshot(page, name) {
         const match = await links.evaluateAll(stars => stars.every(star =>
             star.getAttribute('aria-label') === document.querySelector(star.hash).querySelector('.card-title').textContent
         ));
-        assert.equal(await links.count(), 22);
+        assert.equal(await links.count(), 23);
         assert.equal(match, true);
         const headline = page.locator('.main-title');
         assert.equal(await headline.textContent(), 'Examination Quality AI');
@@ -223,7 +226,7 @@ async function screenshot(page, name) {
         }), [10, 10]);
         assert.equal(await badge.textContent(), '신규');
         const archive = page.locator('#card-diagnosis-criteria-archive');
-        assert.deepEqual(await archive.evaluate(element => [element.previousElementSibling.id, element.nextElementSibling.id]), ['card-cases', 'card-ai-quality-survey']);
+        assert.deepEqual(await archive.evaluate(element => [element.previousElementSibling.id, element.nextElementSibling.id]), ['card-cases', 'card-diagnosis-sheet']);
         assert.equal(await archive.locator('.card-title').textContent(), '진단기준 아카이브');
         assert.equal(await archive.locator('.chip').textContent(), '진단관');
         assert.deepEqual(await archive.locator('img').evaluate(async img => {
@@ -238,6 +241,20 @@ async function screenshot(page, name) {
             const thumb = element.parentElement.getBoundingClientRect();
             return [rect.top - thumb.top, thumb.right - rect.right];
         }), [10, 10]);
+        const sheet = page.locator('#card-diagnosis-sheet');
+        assert.equal(await sheet.evaluate(element => element.nextElementSibling.id), 'card-ai-quality-survey');
+        assert.equal(await sheet.getAttribute('href'), 'https://sheet.eqai-6414.chatgpt.site/');
+        assert.equal(await sheet.getAttribute('target'), '_blank');
+        assert.equal(await sheet.getAttribute('rel'), 'noopener noreferrer');
+        assert.equal(await sheet.locator('.card-title').textContent(), '진단시트');
+        assert.equal(await sheet.locator('.chip').textContent(), '진단관');
+        const sheetBadge = sheet.locator('.badge-live');
+        assert.equal(await sheetBadge.textContent(), '운영 중');
+        assert.deepEqual(await sheetBadge.evaluate(element => {
+            const rect = element.getBoundingClientRect();
+            const thumb = element.parentElement.getBoundingClientRect();
+            return [rect.top - thumb.top, thumb.right - rect.right, getComputedStyle(element).backgroundColor];
+        }), [10, 10, 'rgba(16, 185, 129, 0.9)']);
         const survey = page.locator('#card-ai-quality-survey');
         assert.equal(await survey.evaluate(element => element.nextElementSibling.id), 'card-marie-control');
         assert.equal(await survey.locator('.card-title').textContent(), 'AI 품질진단 시스템 설문조사');
@@ -294,35 +311,7 @@ async function screenshot(page, name) {
         assert.equal(await overlay.getAttribute('aria-hidden'), 'true');
         assert.equal(await title.textContent(), 'NOEMA Portal');
         await page.waitForFunction(() => !document.querySelector('#card-noema-portal .title-reveal').hasAttribute('data-glyphs'));
-        const experiment = page.locator('#experimentGraph');
-        const status = page.locator('#experimentStatus');
-        await experiment.scrollIntoViewIfNeeded();
-        const graph = () => experiment.evaluate(canvas => canvas.toDataURL());
-        const initialGraph = await graph();
-        const star = await experiment.evaluate(canvas => {
-            const { width, height } = canvas;
-            const pixels = canvas.getContext('2d').getImageData(0, 0, width, height).data;
-            const rect = canvas.getBoundingClientRect();
-            for (let y = 20; y < height - 25; y++) {
-                for (let x = Math.floor(width * .38); x < width; x++) {
-                    const i = (y * width + x) * 4;
-                    if (pixels[i + 1] > 205 && pixels[i + 3] > 155) {
-                        return [rect.left + x * rect.width / width, rect.top + y * rect.height / height];
-                    }
-                }
-            }
-            throw Error('No branch star was painted');
-        });
-        await page.mouse.click(...star);
-        assert.match(await status.textContent(), /other 127/);
-        assert.notEqual(await graph(), initialGraph);
-        await experiment.focus();
-        await page.keyboard.press('ArrowDown');
-        await page.keyboard.press('Enter');
-        assert.match(await status.textContent(), /other 127/);
-        await page.locator('#experimentReset').click();
-        assert.match(await status.textContent(), /open again/);
-        assert.notEqual(await graph(), initialGraph);
+        assert.equal(await page.locator('.thought-experiment, script[src="./thought-experiment.js"]').count(), 0);
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.waitForTimeout(100);
@@ -334,7 +323,7 @@ async function screenshot(page, name) {
         assert.equal(await marker.getAttribute('style'), staticMarker);
         assert.equal(await page.locator('.title-reveal[data-glyphs]').count(), 0);
         await cosmos.close();
-        console.log('PASS drifting stars, globe and idle letters, title animation, NOEMA image, AION pointer/keyboard/reset and reduced motion');
+        console.log('PASS drifting stars, globe and idle letters, title animation, NOEMA image, removed experiment and reduced motion');
 
         // Separate robustness checks: these are fault injection, not the original reproduction.
         for (const mode of ['reduced-motion', 'no-observer', 'observer-throws', 'observer-silent', 'canvas-null', 'canvas-throws']) {
@@ -359,8 +348,6 @@ async function screenshot(page, name) {
             assert.deepEqual(errors, []);
             if (mode.startsWith('canvas-')) {
                 await page.reload();
-                assert.equal(await page.locator('.experiment-fallback a').isVisible(), true);
-                assert.equal(await page.locator('#experimentGraph').isVisible(), false);
                 assert.equal(await page.getAttribute('html', 'data-theme'), await page.evaluate(() => localStorage.getItem('moip_theme')));
                 await readable(page.locator('#serviceGrid .service-card').first());
             }
