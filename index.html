@@ -978,7 +978,6 @@
     </style>
     <link rel="stylesheet" href="./cosmos.css">
     <script defer src="./cosmos.js"></script>
-    <script defer src="./thought-experiment.js"></script>
 
 </head>
 <body>
@@ -1445,40 +1444,6 @@
         </div>
     </section>
 
-    <section class="thought-experiment" aria-labelledby="experimentTitle">
-        <div class="experiment-panel">
-            <div class="experiment-header">
-                <h2 id="experimentTitle" data-title-reveal>Live Thought Experiment</h2>
-                <a href="https://creative-lab.moip.ai.kr/AION_THE_BETWEEN/index.html" aria-label="AION — The Between">01 / 07</a>
-            </div>
-            <div class="experiment-field">
-                <canvas id="experimentGraph" tabindex="0" aria-describedby="experimentInstructions">
-                    128 possible endings
-                </canvas>
-                <div class="experiment-legend" aria-hidden="true">
-                    <span>128 Possible Endings</span><span>Touch a Star</span>
-                </div>
-            </div>
-            <div class="experiment-controls">
-                <p id="experimentInstructions" class="visually-hidden">
-                    <span class="i18n-block-ko">별을 눌러 경로를 밝히세요. 키보드는 방향키로 탐색하고 Enter로 선택합니다.</span>
-                    <span class="i18n-block-en">Choose a star to light its path. Use the arrow keys to explore and Enter to select.</span>
-                    <span class="i18n-block-ja">星を選んで経路を照らします。矢印キーで移動し、Enterキーで選択できます。</span>
-                </p>
-                <p id="experimentStatus" role="status"></p>
-                <button type="button" id="experimentReset">
-                    <span aria-hidden="true">↺</span>
-                    <span class="i18n-block-ko">다시 보기</span>
-                    <span class="i18n-block-en">Reset</span>
-                    <span class="i18n-block-ja">リセット</span>
-                </button>
-            </div>
-            <p class="experiment-fallback">
-                <a href="https://creative-lab.moip.ai.kr/AION_THE_BETWEEN/index.html">AION — The Between ↗</a>
-            </p>
-        </div>
-    </section>
-
     <footer>
         <p>
             &copy; 2026
@@ -1560,6 +1525,31 @@
                     audienceEn: 'QA officers',
                     audienceJa: '診断官',
                     keywords: '심사품질 진단지침 진단기준 진단 기준 진단관 archive assessment guidelines criteria 審査品質 診断指針 診断基準'
+                },
+                {
+                    id: 'diagnosis-sheet',
+                    displayOrder: 2.6,
+                    category: 'diagnosis',
+                    href: 'https://sheet.eqai-6414.chatgpt.site/',
+                    img: 'images/services/diagnosis-sheet-card.webp',
+                    badge: 'live',
+                    badgeKo: '운영 중',
+                    badgeEn: 'Live',
+                    badgeJa: '運営中',
+                    titleKo: '진단시트',
+                    titleEn: 'Assessment Sheet',
+                    titleJa: '診断シート',
+                    enLabel: 'Assessment Records',
+                    descKo: '관점별 진단결과를 진단코드와 진단 기준에 맞춰 입력·저장하고, 기록을 관리하며 통계를 확인할 수 있습니다.',
+                    descEn: 'Enter and save findings by assessment perspective using the corresponding codes and criteria, manage records, and view statistics.',
+                    descJa: '診断コードと診断基準に沿って観点別の結果を入力・保存し、記録の管理や統計の確認ができます。',
+                    audienceKo: '진단관',
+                    audienceEn: 'QA officers',
+                    audienceJa: '診断官',
+                    ctaKo: '진단시트 열기',
+                    ctaEn: 'Open assessment sheet',
+                    ctaJa: '診断シートを開く',
+                    keywords: '진단시트 진단 시트 진단코드 진단 결과 입력 저장 관리 통계 assessment sheet 診断シート 診断結果'
                 },
                 {
                     id: 'ai-quality-survey',
@@ -1793,6 +1783,50 @@
                     audienceJa: '特許実務',
                     keywords: 'claimscheck claims check 청구항 분해기 청구범위 구성요소 종속 심사'
                 },
+                {
+                    id: 'quri-reviewer',
+                    displayOrder: 10.25,
+                    category: 'diagnosis',
+                    href: 'https://aireviewer.moip.ai.kr/',
+                    img: 'images/services/quri-reviewer-card.webp',
+                    badge: 'beta',
+                    badgeKo: '베타',
+                    badgeEn: 'Beta',
+                    badgeJa: 'ベータ',
+                    titleKo: 'AI 심사팀장 큐리',
+                    titleEn: 'Quri AI Review Lead',
+                    titleJa: 'AI審査チーム長キュリ',
+                    enLabel: 'AI Review',
+                    descKo: '최근 진단사례에서 발견된 문제점을 바탕으로 심사건을 검토하고, 반려될 수 있는 사항과 확인할 근거를 알려줍니다.',
+                    descEn: 'Reviews examination cases for issues found in recent quality assessments and flags potential reasons for returning a case, with supporting evidence to check.',
+                    descJa: '最近の診断事例で見つかった問題点をもとに審査案件を確認し、差し戻しにつながる可能性のある項目と確認すべき根拠を示します。',
+                    audienceKo: '심사관',
+                    audienceEn: 'Examiners',
+                    audienceJa: '審査官',
+                    keywords: '큐리 심사팀장 최근 진단사례 반려 근거 quri curie aireviewer ai review キュリ 差し戻し'
+                },
+                {
+                    id: 'quri-checklist',
+                    displayOrder: 10.5,
+                    category: 'diagnosis',
+                    href: 'https://checklist.moip.ai.kr/',
+                    img: 'images/services/quri-checklist-card.webp',
+                    badge: 'beta',
+                    badgeKo: '베타',
+                    badgeEn: 'Beta',
+                    badgeJa: 'ベータ',
+                    titleKo: '큐리의 심사 체크리스트',
+                    titleEn: 'Quri’s Examination Checklist',
+                    titleJa: 'キュリの審査チェックリスト',
+                    enLabel: 'Self-check',
+                    descKo: 'AI가 과거 진단사례에서 정리한 빈번한 실수 항목을 바탕으로 심사관이 자신의 심사건을 직접 점검합니다. 점검 과정에서 LLM을 호출하지 않습니다.',
+                    descEn: 'Check your own examination cases against common mistakes that AI compiled from past quality assessments. The checklist runs without calling an LLM.',
+                    descJa: 'AIが過去の診断事例から整理したよくあるミスをもとに、審査官が自分の案件を点検できます。点検中にLLMは呼び出しません。',
+                    audienceKo: '심사관',
+                    audienceEn: 'Examiners',
+                    audienceJa: '審査官',
+                    keywords: '큐리 체크리스트 자가 점검 자체 검토 실수 과거 진단사례 quri curie checklist self-check キュリ チェックリスト'
+                },
                 // ----- 신규 -----
                 {
                     id: 'arcade',
@@ -1861,36 +1895,6 @@
                     audienceEn: 'Examination · Office · Everyday',
                     audienceJa: '審査・行政・日常',
                     keywords: 'cafe-bara cafe bara 카페바라 카페 바라 카피바라 집사 AI 업무 심사 행정 문서 첨삭 빨간펜 번역 메모 바이브 코딩 カフェ バラ カピバラ 執事 翻訳 メモ'
-                },
-                {
-                    id: 'continuity-dummy',
-                    displayOrder: 14,
-                    category: 'lab',
-                    href: 'https://dummy.moip.ai.kr/',
-                    img: 'images/services/continuity-dummy-card.webp',
-                    imgFit: 'cover',
-                    imgPos: 'center center',
-                    badge: 'experimental',
-                    badgeKo: '실험용',
-                    badgeEn: 'Experimental',
-                    badgeJa: '実験用',
-                    titleKo: '지식재산처 Continuity Dummy',
-                    titleEn: 'MOIP Continuity Dummy',
-                    titleJa: '知的財産処 Continuity Dummy',
-                    enLabel: 'Continuity & Training',
-                    descKo: '조직별 업무와 AI 시스템을 연결하고, 비상시 업무 연속성을 탐색하는 훈련·실험용 포털입니다.',
-                    descEn: 'A training and experimental portal linking departmental tasks with AI systems to explore continuity during disruptions.',
-                    descJa: '部署別業務とAIシステムをつなぎ、非常時の業務継続を探る訓練・実験用ポータルです。',
-                    noteKo: '훈련·시뮬레이션용 · 공식 행정처분 시스템 아님',
-                    noteEn: 'Training and simulation · Not an official administrative decision system',
-                    noteJa: '訓練・シミュレーション用・公式な行政処分システムではありません',
-                    audienceKo: '업무 연속성·훈련',
-                    audienceEn: 'Continuity & training',
-                    audienceJa: '業務継続・訓練',
-                    ctaKo: '실험 포털 보기',
-                    ctaEn: 'Explore portal',
-                    ctaJa: '実験ポータルを見る',
-                    keywords: 'continuity dummy coop ai coop 지식재산처 더미 업무연속성 업무 연속성 재난 훈련 실험 조직 위임 ダミー 業務継続 訓練'
                 },
                 // ----- 휴면 / 일시정지 -----
                 {
@@ -2105,6 +2109,36 @@
                     ctaEn: 'Explore NOEMA',
                     ctaJa: 'NOEMAを開く',
                     keywords: 'noema creative lab ai cognition healing contemplation 노에마 인지 힐링 사유 깨달음 認知 癒し'
+                },
+                {
+                    id: 'continuity-dummy',
+                    displayOrder: 5,
+                    category: 'research',
+                    href: 'https://dummy.moip.ai.kr/',
+                    img: 'images/services/continuity-dummy-card.webp',
+                    imgFit: 'cover',
+                    imgPos: 'center center',
+                    badge: 'experimental',
+                    labelKo: '실험용',
+                    labelEn: 'Experimental',
+                    labelJa: '実験用',
+                    titleKo: '지식재산처 Continuity Dummy',
+                    titleEn: 'MOIP Continuity Dummy',
+                    titleJa: '知的財産処 Continuity Dummy',
+                    enLabel: 'Continuity & Training',
+                    descKo: '조직별 업무와 AI 시스템을 연결하고, 비상시 업무 연속성을 탐색하는 훈련·실험용 포털입니다.',
+                    descEn: 'A training and experimental portal linking departmental tasks with AI systems to explore continuity during disruptions.',
+                    descJa: '部署別業務とAIシステムをつなぎ、非常時の業務継続を探る訓練・実験用ポータルです。',
+                    noteKo: '훈련·시뮬레이션용 · 공식 행정처분 시스템 아님',
+                    noteEn: 'Training and simulation · Not an official administrative decision system',
+                    noteJa: '訓練・シミュレーション用・公式な行政処分システムではありません',
+                    audienceKo: '업무 연속성·훈련',
+                    audienceEn: 'Continuity & training',
+                    audienceJa: '業務継続・訓練',
+                    ctaKo: '실험 포털 보기',
+                    ctaEn: 'Explore portal',
+                    ctaJa: '実験ポータルを見る',
+                    keywords: 'continuity dummy coop ai coop 지식재산처 더미 업무연속성 업무 연속성 재난 훈련 실험 조직 위임 ダミー 業務継続 訓練'
                 }
             ];
 
@@ -2119,6 +2153,8 @@
                     const desc = lang === 'en' ? r.descEn : (lang === 'ja' ? r.descJa : r.descKo);
                     const audience = lang === 'en' ? r.audienceEn : (lang === 'ja' ? r.audienceJa : r.audienceKo);
                     const label = lang === 'en' ? r.labelEn : (lang === 'ja' ? r.labelJa : r.labelKo);
+                    const note = lang === 'en' ? r.noteEn : (lang === 'ja' ? r.noteJa : r.noteKo);
+                    const statusClass = badgeClass[r.badge];
                     const go = lang === 'en' ? r.ctaEn : (lang === 'ja' ? r.ctaJa : r.ctaKo);
                     const newTab = lang === 'en' ? ' (opens in new tab)' : (lang === 'ja' ? '（新しいタブ）' : ' (새 탭)');
                     const external = isExternal(r.href);
@@ -2133,6 +2169,7 @@
                         ' data-keywords="' + r.keywords.toLowerCase() + ' ' + r.titleKo.toLowerCase() + ' ' + r.titleEn.toLowerCase() + ' ' + r.titleJa.toLowerCase() + '"' +
                         ' aria-label="' + title + ' · ' + label + (external ? newTab : '') + '">' +
                         '<div class="service-thumb' + fitClass + '">' +
+                        (statusClass ? '<span class="badge ' + statusClass + '">' + label + '</span>' : '') +
                         '<img src="' + r.img + '" alt="" width="640" height="360" loading="lazy" decoding="async"' + imgPosStyle +
                         ' onerror="this.style.opacity=0.2">' +
                         '</div>' +
@@ -2140,7 +2177,10 @@
                         '<div class="en">' + r.enLabel + '</div>' +
                         '<h3 class="card-title" data-title-reveal>' + title + '</h3>' +
                         '<p>' + desc + '</p>' +
-                        '<div class="service-meta"><span class="chip research-label">' + label + '</span><span class="chip">' + audience + '</span></div>' +
+                        (note ? '<p class="card-note">' + note + '</p>' : '') +
+                        '<div class="service-meta">' +
+                        (statusClass ? '' : '<span class="chip research-label">' + label + '</span>') +
+                        '<span class="chip">' + audience + '</span></div>' +
                         '<div class="service-cta">' + go + ' →' + extIcon + '</div>' +
                         '</div></a>'
                     );
