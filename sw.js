@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'eqai-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v4';
+const CACHE_NAME = CACHE_PREFIX + 'v5';
 const SHELL_URLS = new Set([
   './',
   './index.html',

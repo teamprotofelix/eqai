@@ -101,6 +101,8 @@ async function screenshot(page, name) {
             page.on('requestfailed', request => failed.push(request.url()));
             page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) failed.push(response.url()); });
             await page.goto(base + '/');
+            assert.equal(await page.locator('#services .section-lead, #services .filter-btn').count(), 0);
+            assert.equal(await page.locator('#serviceSearch').isVisible(), true);
             assert.equal(await page.locator('#serviceGrid .service-card').count(), 20);
             assert.equal(await page.locator('#researchGrid .research-card').count(), 5);
             await page.evaluate(() => { location.hash = 'services'; });
@@ -113,11 +115,10 @@ async function screenshot(page, name) {
                 while (await page.getAttribute('html', 'lang') !== lang) await page.locator('#langToggle').click();
                 for (const theme of ['dark', 'light']) {
                     if (await page.getAttribute('html', 'data-theme') !== theme) await page.locator('#themeToggle').click();
-                    await page.locator('[data-filter="diagnosis"]').click();
                     await page.locator('#serviceSearch').fill('skill');
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
                     await readable(page.locator('.service-card[href="https://skill.inwardis.chatgpt.site/"]'));
-                    await page.locator('#serviceSearch').fill('진단기준');
+                    await page.locator('#serviceSearch').fill('진단기준 아카이브');
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
                     await readable(page.locator('#card-diagnosis-criteria-archive'));
                     await page.locator('#serviceSearch').fill('진단시트');
@@ -127,32 +128,27 @@ async function screenshot(page, name) {
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
                     await readable(page.locator('#card-ai-quality-survey'));
                     assert.equal(await page.locator('#research').isVisible(), false);
-                    await page.locator('[data-filter="daily"]').click();
+                    await page.locator('#serviceSearch').fill('no-such-eqai-card');
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 0);
                     assert.equal(await page.locator('#emptyState').isVisible(), true);
-                    await page.locator('#serviceSearch').fill('');
-                    await page.locator('[data-filter="research"]').click();
-                    assert.equal(await page.locator('#serviceGrid').isVisible(), false);
-                    assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 5);
-                    for (const card of await page.locator('.research-card').all()) await readable(card);
                     await page.locator('#serviceSearch').fill('continuity dummy');
+                    assert.equal(await page.locator('#serviceGrid').isVisible(), false);
+                    assert.equal(await page.locator('#services-title').isVisible(), true);
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
                     await readable(page.locator('#researchGrid #card-continuity-dummy'));
                     await page.locator('#serviceSearch').fill('');
-                    await page.locator('[data-filter="all"]').click();
+                    assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 25);
                     await allCards(page);
                     assert.equal(await page.locator('#emptyState').isVisible(), false);
                     if (['viewport-360', 'desktop'].includes(name)) await screenshot(page, name + '-' + lang + '-' + theme);
                 }
             }
-            // Language and theme changes preserve the filter/search AND condition.
-            await page.locator('[data-filter="diagnosis"]').click();
+            // Language and theme changes preserve the search query.
             await page.locator('#serviceSearch').fill('skill');
             await page.locator('#langToggle').click(); await page.locator('#themeToggle').click();
             assert.equal(await page.locator('#serviceSearch').inputValue(), 'skill');
-            assert.equal(await page.locator('[data-filter="diagnosis"]').getAttribute('aria-pressed'), 'true');
             assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
-            await page.locator('#serviceSearch').fill(''); await page.locator('[data-filter="all"]').click();
+            await page.locator('#serviceSearch').fill('');
 
             for (const hash of ['#services', '#research']) {
                 await page.goto(base + '/' + hash); await settled(page);
@@ -188,7 +184,7 @@ async function screenshot(page, name) {
             const surveyPopup = await surveyOpened; await surveyPopup.waitForLoadState();
             assert.equal(surveyPopup.url(), 'https://query.eqai-6414.chatgpt.site/'); await surveyPopup.close();
             assert.deepEqual(errors, []); assert.deepEqual(failed, []);
-            console.log('PASS', name, '6 language/theme combinations, filters, anchors, reload, history, resize, tab return, keyboard, no local errors');
+            console.log('PASS', name, '6 language/theme combinations, search, anchors, reload, history, resize, tab return, keyboard, no local errors');
             await context.close();
         }
         const cosmos = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -316,7 +312,6 @@ async function screenshot(page, name) {
         await waitForDensity(density => density < letters * .75);
         await page.mouse.move(5, 5);
         await waitForDensity(density => density > letters * .95);
-        await page.locator('[data-filter="daily"]').click();
         await page.locator('#serviceSearch').fill('notice');
         await noemaStar.focus();
         await page.keyboard.press('Enter');
@@ -364,8 +359,8 @@ async function screenshot(page, name) {
             }, mode);
             await page.goto(base + '/#services');
             await readable(page.locator('#serviceGrid .service-card').first());
-            await page.locator('[data-filter="research"]').click(); await readable(page.locator('.research-card').first());
-            await page.locator('[data-filter="all"]').click(); await page.locator('#serviceSearch').fill('skill');
+            await readable(page.locator('.research-card').first());
+            await page.locator('#serviceSearch').fill('skill');
             await page.locator('#langToggle').click(); await page.locator('#themeToggle').click();
             assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
             await readable(page.locator('.service-card:not(.is-hidden)'));
