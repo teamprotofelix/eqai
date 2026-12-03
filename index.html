@@ -383,36 +383,6 @@
             margin: 0 auto 1.75rem;
         }
 
-        /* Filters */
-        .filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-        }
-        .filter-btn {
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 700;
-            padding: 0.5rem 0.95rem;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: var(--btn-bg);
-            color: var(--text-soft);
-            cursor: pointer;
-        }
-        .filter-btn:hover,
-        .filter-btn[aria-pressed="true"] {
-            color: #041016;
-            background: linear-gradient(135deg, #00E5FF, #A78BFA);
-            border-color: transparent;
-        }
-        .filter-btn:focus-visible {
-            outline: 3px solid var(--focus);
-            outline-offset: 2px;
-        }
-
         .search-wrap {
             max-width: 420px;
             margin: 0 auto 1.75rem;
@@ -1045,38 +1015,12 @@
 
     <!-- Services -->
     <section id="services" aria-labelledby="services-title">
-        <div class="section-head" id="servicesSectionHead">
+        <div class="section-head">
             <h2 id="services-title" data-title-reveal><i class="fas fa-th-large" aria-hidden="true"></i>
                 <span class="i18n-block-ko">서비스 허브</span>
                 <span class="i18n-block-en">Service Hub</span>
                 <span class="i18n-block-ja">サービスハブ</span>
             </h2>
-            <p class="section-lead">
-                <span class="i18n-block-ko">목적에 맞는 서비스를 선택하세요. 카드 한 장으로 설명·대상·상태를 확인할 수 있습니다.</span>
-                <span class="i18n-block-en">Pick a service by goal. Each card shows description, audience, and status.</span>
-                <span class="i18n-block-ja">目的に合うサービスを選んでください。各カードで説明・対象・状態を確認できます。</span>
-            </p>
-        </div>
-
-        <div class="filters" role="group" aria-label="Service filter">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
-                <span class="i18n-block-ko">전체</span><span class="i18n-block-en">All</span><span class="i18n-block-ja">すべて</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="daily" aria-pressed="false">
-                <span class="i18n-block-ko">일상 업무</span><span class="i18n-block-en">Daily</span><span class="i18n-block-ja">日常業務</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="diagnosis" aria-pressed="false">
-                <span class="i18n-block-ko">진단 지원</span><span class="i18n-block-en">Diagnosis</span><span class="i18n-block-ja">診断支援</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="lab" aria-pressed="false">
-                <span class="i18n-block-ko">실험·컨테스트</span><span class="i18n-block-en">Lab</span><span class="i18n-block-ja">実験・コンテスト</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="model" aria-pressed="false">
-                <span class="i18n-block-ko">오픈 모델</span><span class="i18n-block-en">Open Model</span><span class="i18n-block-ja">オープンモデル</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">
-                <span class="i18n-block-ko">연구·전시</span><span class="i18n-block-en">Research</span><span class="i18n-block-ja">研究・展示</span>
-            </button>
         </div>
 
         <div class="search-wrap">
@@ -1485,7 +1429,6 @@
                 {
                     id: 'cases',
                     displayOrder: 2,
-                    category: 'daily',
                     href: 'https://welcome.moip.ai.kr',
                     img: 'consultation.jpg',
                     badge: 'live',
@@ -1507,7 +1450,6 @@
                 {
                     id: 'diagnosis-criteria-archive',
                     displayOrder: 2.5,
-                    category: 'diagnosis',
                     href: 'https://eqrules.moip.ai.kr/',
                     img: 'images/services/diagnosis-criteria-archive-card.webp',
                     badge: 'live',
@@ -1529,7 +1471,6 @@
                 {
                     id: 'diagnosis-sheet',
                     displayOrder: 2.6,
-                    category: 'diagnosis',
                     href: 'https://sheet.eqai-6414.chatgpt.site/',
                     img: 'images/services/diagnosis-sheet-card.webp',
                     badge: 'live',
@@ -1554,7 +1495,6 @@
                 {
                     id: 'ai-quality-survey',
                     displayOrder: 2.75,
-                    category: 'diagnosis',
                     href: 'https://query.eqai-6414.chatgpt.site/',
                     img: 'images/services/ai-quality-survey-card.webp',
                     badge: 'live',
@@ -1579,7 +1519,6 @@
                 {
                     id: 'marie-control',
                     displayOrder: 3,
-                    category: 'diagnosis',
                     href: 'https://marie-control-center.inwardis.chatgpt.site/',
                     img: 'images/services/marie-control-card.jpg',
                     imgFit: 'contain',
@@ -1602,7 +1541,6 @@
                 {
                     id: 'skill-archive',
                     displayOrder: 4,
-                    category: 'diagnosis',
                     href: 'https://skill.inwardis.chatgpt.site/',
                     img: 'images/services/skill-archive-card.webp',
                     badge: 'new',
@@ -1627,7 +1565,6 @@
                 {
                     id: 'quality',
                     displayOrder: 5,
-                    category: 'diagnosis',
                     href: 'https://quality.moip.ai.kr',
                     img: 'aiconnect.jpg',
                     badge: 'live',
@@ -1649,7 +1586,6 @@
                 {
                     id: 'ambient-ai',
                     displayOrder: 5.5,
-                    category: 'diagnosis',
                     href: 'ambient-ai.html',
                     img: 'images/services/ambient-ai-diagnosis-system-card.webp',
                     imgFit: 'contain',
@@ -1675,7 +1611,6 @@
                 {
                     id: 'claims',
                     displayOrder: 6,
-                    category: 'diagnosis',
                     href: 'https://claims.moip.ai.kr/',
                     img: 'claimsbotlogo.jpg',
                     badge: 'live',
@@ -1697,7 +1632,6 @@
                 {
                     id: 'openmodel',
                     displayOrder: 7,
-                    category: 'model',
                     href: 'https://lulu.moip.ai.kr',
                     img: 'OWMlogo.jpg',
                     badge: 'live',
@@ -1720,7 +1654,6 @@
                 {
                     id: 'search-agent',
                     displayOrder: 8,
-                    category: 'diagnosis',
                     href: 'https://patent.moip.ai.kr',
                     img: 'searchlogo.jpg',
                     badge: 'beta',
@@ -1742,7 +1675,6 @@
                 {
                     id: 'prompt-manager',
                     displayOrder: 9,
-                    category: 'diagnosis',
                     href: 'https://pm.moip.ai.kr',
                     img: 'pmlogo.jpg',
                     badge: 'beta',
@@ -1764,7 +1696,6 @@
                 {
                     id: 'claimscheck',
                     displayOrder: 10,
-                    category: 'diagnosis',
                     href: 'https://cc.moip.ai.kr',
                     img: 'claimschecklogo.jpg',
                     badge: 'beta',
@@ -1786,7 +1717,6 @@
                 {
                     id: 'quri-reviewer',
                     displayOrder: 10.25,
-                    category: 'diagnosis',
                     href: 'https://aireviewer.moip.ai.kr/',
                     img: 'images/services/quri-reviewer-card.webp',
                     badge: 'beta',
@@ -1808,7 +1738,6 @@
                 {
                     id: 'quri-checklist',
                     displayOrder: 10.5,
-                    category: 'diagnosis',
                     href: 'https://checklist.moip.ai.kr/',
                     img: 'images/services/quri-checklist-card.webp',
                     badge: 'beta',
@@ -1831,7 +1760,6 @@
                 {
                     id: 'arcade',
                     displayOrder: 11,
-                    category: 'lab',
                     href: 'https://enter.moip.ai.kr',
                     img: 'enterlogo.jpg',
                     badge: 'new',
@@ -1854,7 +1782,6 @@
                 {
                     id: 'contest',
                     displayOrder: 12,
-                    category: 'lab',
                     href: 'https://idealab.moip.ai.kr/',
                     img: 'images/services/idea-lab-card.webp',
                     badge: 'new',
@@ -1877,7 +1804,6 @@
                 {
                     id: 'cafe-bara',
                     displayOrder: 13,
-                    category: 'daily',
                     href: 'https://cafe-bara.inwardis.chatgpt.site/cafe-bara',
                     img: 'cafe-bara-card.jpg',
                     badge: 'new',
@@ -1900,7 +1826,6 @@
                 {
                     id: 'trademarkbot',
                     displayOrder: 15,
-                    category: 'diagnosis',
                     href: 'https://eqai.moip.ai.kr/trademarkbot/',
                     img: 'trademarkbotlogo.jpg',
                     badge: 'paused',
@@ -1922,7 +1847,6 @@
                 {
                     id: 'notice',
                     displayOrder: 16,
-                    category: 'daily',
                     href: 'https://eqai.moip.ai.kr/notice',
                     img: 'images/services/daily-quality-card.webp',
                     badge: 'paused',
@@ -1985,7 +1909,7 @@
                     const imgPosStyle = s.imgPos ? ' style="object-position:' + s.imgPos + '"' : '';
                     return (
                         '<a class="service-card" href="' + s.href + '" target="' + target + '" rel="' + rel + '"' +
-                        ' id="card-' + s.id + '" data-category="' + s.category + '" data-status="' + s.badge + '"' +
+                        ' id="card-' + s.id + '" data-status="' + s.badge + '"' +
                         ' data-keywords="' + s.keywords.toLowerCase() + ' ' + s.titleKo.toLowerCase() + ' ' + s.titleEn.toLowerCase() + ' ' + s.titleJa.toLowerCase() + '"' +
                         ' aria-label="' + title + ' · ' + badge + (external ? newTab : '') + '">' +
                         '<div class="service-thumb' + (isCafeBara ? ' service-thumb--cafe-bara' : '') + fitClass + '">' +
@@ -2004,7 +1928,6 @@
                         '</div></a>'
                     );
                 }).join('');
-                applyFilters();
             }
 
             // 연구·전시 프로젝트 (연구 카드는 '운영 중' 배지 없음, 라벨로 성격 구분)
@@ -2012,7 +1935,6 @@
                 {
                     id: 'peq-rule-engine',
                     displayOrder: 1,
-                    category: 'research',
                     href: 'https://peqrule.moip.ai.kr/',
                     img: 'images/services/peq-rule-card.jpg',
                     imgFit: 'contain',
@@ -2037,7 +1959,6 @@
                 {
                     id: 'markush-research',
                     displayOrder: 2,
-                    category: 'research',
                     href: 'https://markush.caipex.site/',
                     img: 'images/services/markush-research-card.webp',
                     imgFit: 'cover',
@@ -2063,7 +1984,6 @@
                 {
                     id: 'examination-quality-future',
                     displayOrder: 3,
-                    category: 'research',
                     href: 'https://research.caipex.site/',
                     img: 'images/services/quality-future-card.webp',
                     imgFit: 'cover',
@@ -2089,7 +2009,6 @@
                 {
                     id: 'noema-portal',
                     displayOrder: 4,
-                    category: 'research',
                     href: 'https://creative-lab.moip.ai.kr/',
                     img: 'images/services/noema-portal-card.webp',
                     labelKo: '창의 전시',
@@ -2113,7 +2032,6 @@
                 {
                     id: 'continuity-dummy',
                     displayOrder: 5,
-                    category: 'research',
                     href: 'https://dummy.moip.ai.kr/',
                     img: 'images/services/continuity-dummy-card.webp',
                     imgFit: 'cover',
@@ -2165,7 +2083,7 @@
                     const imgPosStyle = r.imgPos ? ' style="object-position:' + r.imgPos + '"' : '';
                     return (
                         '<a class="service-card research-card" href="' + r.href + '" target="' + target + '" rel="' + rel + '"' +
-                        ' id="card-' + r.id + '" data-category="' + r.category + '"' +
+                        ' id="card-' + r.id + '"' +
                         ' data-keywords="' + r.keywords.toLowerCase() + ' ' + r.titleKo.toLowerCase() + ' ' + r.titleEn.toLowerCase() + ' ' + r.titleJa.toLowerCase() + '"' +
                         ' aria-label="' + title + ' · ' + label + (external ? newTab : '') + '">' +
                         '<div class="service-thumb' + fitClass + '">' +
@@ -2188,6 +2106,7 @@
             }
 
             const constellationStars = document.getElementById('constellationStars');
+            const serviceSearch = document.getElementById('serviceSearch');
 
             function renderConstellation() {
                 const cards = document.querySelectorAll('.service-card');
@@ -2217,60 +2136,34 @@
                 if (!star || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 const card = document.getElementById(star.hash.slice(1));
                 if (card.classList.contains('is-hidden')) {
-                    document.getElementById('serviceSearch').value = '';
-                    searchQuery = '';
-                    document.querySelector('[data-filter="all"]').click();
+                    serviceSearch.value = '';
+                    applySearch();
                 }
                 card.focus({ preventScroll: true });
             });
 
-            let activeFilter = 'all';
-            let searchQuery = '';
+            function applySearch() {
+                const query = serviceSearch.value.trim().toLowerCase();
+                let serviceMatches = 0;
+                let researchMatches = 0;
 
-            function applyFilters() {
-                const cards = document.querySelectorAll('.service-card, .research-card');
-                let totalVisible = 0;
-                let svcVisible = 0;
-                let resVisible = 0;
-                cards.forEach(function (card) {
-                    const cat = card.getAttribute('data-category');
-                    const kw = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent.toLowerCase();
-                    const matchCat = activeFilter === 'all' || cat === activeFilter;
-                    const matchQ = !searchQuery || kw.indexOf(searchQuery) !== -1;
-                    const show = matchCat && matchQ;
-                    card.classList.toggle('is-hidden', !show);
-                    if (show) {
-                        totalVisible += 1;
-                        if (card.classList.contains('research-card')) { resVisible += 1; } else { svcVisible += 1; }
+                document.querySelectorAll('.service-card').forEach(function (card) {
+                    const keywords = card.dataset.keywords + ' ' + card.textContent.toLowerCase();
+                    const matches = keywords.includes(query);
+                    card.classList.toggle('is-hidden', !matches);
+                    if (matches) {
+                        if (card.classList.contains('research-card')) researchMatches += 1;
+                        else serviceMatches += 1;
                     }
                 });
-                document.getElementById('emptyState').classList.toggle('is-visible', totalVisible === 0);
-                // 서비스 섹션: 제목·그리드는 숨기되 필터·검색은 유지
-                const svcHead = document.getElementById('servicesSectionHead');
-                if (svcHead) svcHead.classList.toggle('is-hidden', svcVisible === 0);
-                document.getElementById('serviceGrid').classList.toggle('is-hidden', svcVisible === 0);
-                // 연구·전시 섹션: 카드가 없으면 섹션 전체를 숨기고 네비 링크도 숨김
-                const researchSection = document.getElementById('research');
-                const resHidden = resVisible === 0;
-                researchSection.classList.toggle('is-hidden', resHidden);
-                const resNavLink = document.querySelector('[data-nav-section="research"]');
-                if (resNavLink) resNavLink.classList.toggle('is-hidden', resHidden);
+
+                document.getElementById('emptyState').classList.toggle('is-visible', serviceMatches + researchMatches === 0);
+                document.getElementById('serviceGrid').classList.toggle('is-hidden', serviceMatches === 0);
+                document.getElementById('research').classList.toggle('is-hidden', researchMatches === 0);
+                document.querySelector('[data-nav-section="research"]').classList.toggle('is-hidden', researchMatches === 0);
             }
 
-            document.querySelectorAll('.filter-btn').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    activeFilter = btn.getAttribute('data-filter');
-                    document.querySelectorAll('.filter-btn').forEach(function (b) {
-                        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-                    });
-                    applyFilters();
-                });
-            });
-
-            document.getElementById('serviceSearch').addEventListener('input', function (e) {
-                searchQuery = (e.target.value || '').trim().toLowerCase();
-                applyFilters();
-            });
+            serviceSearch.addEventListener('input', applySearch);
 
             // Accordion
             document.querySelectorAll('.acc-btn').forEach(function (btn) {
@@ -2326,7 +2219,7 @@
                 try { localStorage.setItem('moip_lang', lang); } catch (e) {}
                 renderServices();
                 renderResearch();
-                applyFilters();
+                applySearch();
                 renderConstellation();
                 document.dispatchEvent(new Event('eqai:cards-rendered'));
                 if (themeToggle) {
