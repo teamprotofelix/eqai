@@ -1,0 +1,80 @@
+.nav-icon-btn.living-card-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 34px;
+    padding: 0.25rem 0.35rem;
+    font-size: 0.72rem;
+}
+
+@media (max-width: 380px) {
+    .nav-icon-btn.living-card-toggle {
+        gap: 0.2rem;
+        padding-inline: 0.25rem;
+    }
+}
+
+.living-card-switch-track {
+    display: inline-flex;
+    align-items: center;
+    width: 20px;
+    height: 12px;
+    padding: 1px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: var(--muted);
+}
+
+.living-card-switch-track::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.living-card-toggle[aria-checked="true"] .living-card-switch-track {
+    justify-content: flex-end;
+    color: var(--cyan);
+    background: var(--hover-bg);
+}
+
+.nav-icon-btn.living-card-toggle:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.living-card-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse at 47% 36%, #1f507a, #0a1b38 78%);
+}
+
+html[data-theme="light"] .living-card-canvas {
+    background: radial-gradient(ellipse at 47% 36%, #e4f5ff, #9abedc 92%);
+}
+
+.living-card-canvas.is-ready {
+    opacity: 1;
+    transition: opacity .3s ease;
+}
+
+.living-card-debug {
+    position: fixed;
+    inset: auto .5rem .5rem .5rem;
+    z-index: 1000;
+    width: fit-content;
+    max-width: calc(100vw - 1rem);
+    padding: .45rem .62rem;
+    border-radius: 6px;
+    background: #071528f2;
+    color: #dceeff;
+    font: 11px/1.4 monospace;
+    white-space: pre-wrap;
+    pointer-events: none;
+}
