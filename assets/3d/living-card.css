@@ -1,23 +1,46 @@
-.living-card-settings {
-    display: flex;
+.nav-icon-btn.living-card-toggle {
+    display: inline-flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: .55rem;
-    margin: 0 0 .55rem;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 34px;
+    padding: 0.25rem 0.35rem;
+    font-size: 0.72rem;
+}
+
+@media (max-width: 380px) {
+    .nav-icon-btn.living-card-toggle {
+        gap: 0.2rem;
+        padding-inline: 0.25rem;
+    }
+}
+
+.living-card-switch-track {
+    display: inline-flex;
+    align-items: center;
+    width: 20px;
+    height: 12px;
+    padding: 1px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
     color: var(--muted);
-    font-size: .85rem;
 }
 
-.living-card-settings select {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--input-bg);
-    color: var(--text);
-    font: inherit;
-    padding: .28rem .45rem;
+.living-card-switch-track::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
 }
 
-.living-card-settings select:focus-visible {
+.living-card-toggle[aria-checked="true"] .living-card-switch-track {
+    justify-content: flex-end;
+    color: var(--cyan);
+    background: var(--hover-bg);
+}
+
+.nav-icon-btn.living-card-toggle:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
 }

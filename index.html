@@ -320,6 +320,9 @@
         }
 
         @media (max-width: 900px) {
+            .site-nav { gap: 0.45rem; padding-inline: 0.65rem; }
+            .nav-actions { gap: 0.3rem; }
+            .lang-toggle { padding-inline: 0.45rem; }
             .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
             .nav-links {
                 display: none;
@@ -336,6 +339,16 @@
             .site-nav.is-open .nav-links { display: flex; }
             .nav-links a { padding: 0.75rem 1rem; border-radius: 10px; }
             .nav-actions .nav-icon-btn.desktop-only { display: none; }
+        }
+
+        @media (max-width: 380px) {
+            .site-nav { gap: 0.3rem; padding-inline: 0.5rem; }
+            .nav-brand { gap: 0.3rem; }
+            .nav-brand span { font-size: 0.64rem; letter-spacing: 0.04em; }
+            .nav-toggle { width: 34px; flex-shrink: 0; }
+            .theme-toggle { width: 30px; }
+            .nav-actions { gap: 0.25rem; }
+            .lang-toggle { font-size: 0.68rem; padding-inline: 0.25rem; }
         }
 
         .main-title {
@@ -357,6 +370,8 @@
             margin: 0 auto;
             /* Content stays readable without scroll-observer callbacks. */
         }
+
+        #services { padding-top: 36px; }
 
         .section-head {
             text-align: center;
@@ -936,6 +951,7 @@
 
         @media (max-width: 768px) {
             section { padding: 56px 16px; }
+            #services { padding-top: 28px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -983,6 +999,11 @@
             <button type="button" class="lang-toggle" id="langToggle" aria-label="Language toggle">KO | EN | JA</button>
             <button type="button" class="nav-icon-btn theme-toggle" id="themeToggle" aria-label="라이트 모드로 전환">
                 <i class="fas fa-moon" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="nav-icon-btn living-card-toggle" id="livingCardToggle"
+                    role="switch" aria-label="3D 효과" aria-checked="true" disabled>
+                <span aria-hidden="true">3D</span>
+                <span class="living-card-switch-track" aria-hidden="true"></span>
             </button>
             <a class="nav-icon-btn desktop-only" href="index.html?opening=1" title="오프닝 다시 보기">
                 <i class="fas fa-star" aria-hidden="true"></i>
@@ -1032,18 +1053,6 @@
             <input type="search" id="serviceSearch" placeholder="서비스 검색… / Search services / サービス検索…" autocomplete="off">
         </div>
 
-        <div class="living-card-settings">
-            <label for="livingCardMode">
-                <span class="i18n-block-ko">3D 효과</span>
-                <span class="i18n-block-en">3D effects</span>
-                <span class="i18n-block-ja">3D効果</span>
-            </label>
-            <select id="livingCardMode" disabled>
-                <option value="auto">자동</option>
-                <option value="eco">절전</option>
-                <option value="static">정적 이미지</option>
-            </select>
-        </div>
         <div class="service-grid" id="serviceGrid">
             <!-- filled by JS from SERVICE_DATA for single source of truth; also SSR fallback below -->
         </div>

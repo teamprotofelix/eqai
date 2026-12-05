@@ -2,17 +2,13 @@ const KEY = 'eqai-living-card-mode';
 const scenes = {
     'case-management': async () => (await import('./scenes/case-management.js')).createCaseManagement
 };
-const translations = {
-    ko: ['자동', '절전', '정적 이미지'],
-    en: ['Automatic', 'Power saving', 'Static image'],
-    ja: ['自動', '省電力', '静止画像']
-};
-const select = document.getElementById('livingCardMode');
+const toggleLabels = { ko: '3D 효과', en: '3D effects', ja: '3D効果' };
+const toggle = document.getElementById('livingCardToggle');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const debug = new URLSearchParams(location.search).get('debug3d') === '1' ? document.createElement('pre') : null;
 let debugFrame = 0;
 let metrics = {};
-let mode = 'auto';
+let enabled = true;
 let host;
 let canvas;
 let context;
@@ -29,8 +25,7 @@ let approach;
 let visibility;
 
 try {
-    const saved = localStorage.getItem(KEY);
-    if (['auto', 'eco', 'static'].includes(saved)) mode = saved;
+    enabled = localStorage.getItem(KEY) !== 'static';
 } catch { /* The control still works when storage is disabled. */ }
 
 if (debug) {
@@ -85,7 +80,7 @@ function fail(reason) {
 
 function eligible() {
     return host?.isConnected && !host.closest('.is-hidden') &&
-        !leaving && !document.hidden && mode !== 'static' && !motion.matches;
+        !leaving && !document.hidden && enabled && !motion.matches;
 }
 
 async function prepare() {
@@ -135,7 +130,7 @@ async function prepare() {
         const cores = navigator.hardwareConcurrency;
         const level = coarse ? 'mobile' : cores >= 8 && devicePixelRatio > 1.25 ? 'high' : 'desk';
         manager = createRendererManager(canvas, context, level, debug && report, fail);
-        manager.setMode(mode);
+        manager.setMode('auto');
         manager.setScene(createScene());
         sync();
     } catch {
@@ -144,7 +139,7 @@ async function prepare() {
 }
 
 function sync() {
-    if (failure || mode === 'static' || motion.matches || !approach) {
+    if (failure || !enabled || motion.matches || !approach) {
         if (canvas) release();
         fallback(failure ?? (!approach ? 'visibility-observer-unavailable' : motion.matches ? 'reduced-motion' : 'static-mode'));
         return;
@@ -161,7 +156,6 @@ function sync() {
     }
     if (manager) {
         manager.attach(host);
-        manager.setMode(mode);
         manager.resume();
     } else if (!loading) {
         // A loss during the module load may restore before the renderer exists.
@@ -171,8 +165,7 @@ function sync() {
 }
 
 function bindCard() {
-    const labels = translations[document.documentElement.lang] ?? translations.ko;
-    [...select.options].forEach((option, index) => { option.textContent = labels[index]; });
+    toggle?.setAttribute('aria-label', toggleLabels[document.documentElement.lang] ?? toggleLabels.ko);
     const nextHost = document.querySelector('[data-scene-3d]');
     if (host === nextHost) return;
     approach?.disconnect();
@@ -205,14 +198,17 @@ try {
     approach = visibility = null;
 }
 
-select.value = mode;
-select.disabled = false;
-select.addEventListener('change', () => {
-    mode = select.value;
-    try { localStorage.setItem(KEY, mode); } catch { /* Optional persistence. */ }
-    if (failure === 'performance') failure = null;
-    sync();
-});
+if (toggle) {
+    toggle.setAttribute('aria-checked', String(enabled));
+    toggle.disabled = false;
+    toggle.addEventListener('click', () => {
+        enabled = !enabled;
+        toggle.setAttribute('aria-checked', String(enabled));
+        try { localStorage.setItem(KEY, enabled ? 'auto' : 'static'); } catch { /* Optional persistence. */ }
+        if (failure === 'performance') failure = null;
+        sync();
+    });
+}
 document.addEventListener('eqai:cards-rendered', bindCard);
 document.addEventListener('eqai:cards-filtered', sync);
 document.addEventListener('visibilitychange', sync);
