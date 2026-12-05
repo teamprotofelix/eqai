@@ -1,15 +1,20 @@
 const CACHE_PREFIX = 'eqai-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v5';
+const CACHE_NAME = CACHE_PREFIX + 'v6';
 const SHELL_URLS = new Set([
   './',
   './index.html',
   './cosmos.css',
   './cosmos.js',
+  './assets/3d/living-card.css',
+  './assets/3d/living-card.js',
+  './consultation.jpg',
   './manifest.json',
   './icons/eqai-icon-180.png?v=2',
   './icons/eqai-icon-192.png?v=2',
   './icons/eqai-icon-512.png?v=2'
 ].map(path => new URL(path, self.registration.scope).href));
+
+const LAZY_3D_URL = new URL('./assets/3d/', self.registration.scope).href;
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -35,7 +40,8 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(event.request.url);
   if (event.request.mode === 'navigate') url.search = '';
-  if (!SHELL_URLS.has(url.href)) return;
+  const lazy3D = url.href.startsWith(LAZY_3D_URL) && url.pathname.endsWith('.js');
+  if (!SHELL_URLS.has(url.href) && !lazy3D) return;
 
   event.respondWith(
     fetch(event.request).then(response => {

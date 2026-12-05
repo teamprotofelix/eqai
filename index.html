@@ -948,6 +948,8 @@
     </style>
     <link rel="stylesheet" href="./cosmos.css">
     <script defer src="./cosmos.js"></script>
+    <link rel="stylesheet" href="./assets/3d/living-card.css">
+    <script type="module" src="./assets/3d/living-card.js"></script>
 
 </head>
 <body>
@@ -1030,6 +1032,18 @@
             <input type="search" id="serviceSearch" placeholder="서비스 검색… / Search services / サービス検索…" autocomplete="off">
         </div>
 
+        <div class="living-card-settings">
+            <label for="livingCardMode">
+                <span class="i18n-block-ko">3D 효과</span>
+                <span class="i18n-block-en">3D effects</span>
+                <span class="i18n-block-ja">3D効果</span>
+            </label>
+            <select id="livingCardMode" disabled>
+                <option value="auto">자동</option>
+                <option value="eco">절전</option>
+                <option value="static">정적 이미지</option>
+            </select>
+        </div>
         <div class="service-grid" id="serviceGrid">
             <!-- filled by JS from SERVICE_DATA for single source of truth; also SSR fallback below -->
         </div>
@@ -1431,6 +1445,7 @@
                     displayOrder: 2,
                     href: 'https://welcome.moip.ai.kr',
                     img: 'consultation.jpg',
+                    scene3D: 'case-management',
                     badge: 'live',
                     badgeKo: '운영 중',
                     badgeEn: 'Live',
@@ -1912,7 +1927,8 @@
                         ' id="card-' + s.id + '" data-status="' + s.badge + '"' +
                         ' data-keywords="' + s.keywords.toLowerCase() + ' ' + s.titleKo.toLowerCase() + ' ' + s.titleEn.toLowerCase() + ' ' + s.titleJa.toLowerCase() + '"' +
                         ' aria-label="' + title + ' · ' + badge + (external ? newTab : '') + '">' +
-                        '<div class="service-thumb' + (isCafeBara ? ' service-thumb--cafe-bara' : '') + fitClass + '">' +
+                        '<div class="service-thumb' + (isCafeBara ? ' service-thumb--cafe-bara' : '') + fitClass + '"' +
+                        (s.scene3D ? ' data-scene-3d="' + s.scene3D + '"' : '') + '>' +
                         '<span class="badge ' + (badgeClass[s.badge] || 'badge-live') + '">' + badge + '</span>' +
                         '<img src="' + s.img + '" alt="" width="640" height="' + (isCafeBara ? '640' : '360') + '" loading="lazy" decoding="async"' + imgPosStyle +
                         ' onerror="this.style.opacity=0.2">' +
@@ -2161,6 +2177,7 @@
                 document.getElementById('serviceGrid').classList.toggle('is-hidden', serviceMatches === 0);
                 document.getElementById('research').classList.toggle('is-hidden', researchMatches === 0);
                 document.querySelector('[data-nav-section="research"]').classList.toggle('is-hidden', researchMatches === 0);
+                document.dispatchEvent(new Event('eqai:cards-filtered'));
             }
 
             serviceSearch.addEventListener('input', applySearch);
