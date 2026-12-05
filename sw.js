@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'eqai-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v6';
+const CACHE_NAME = CACHE_PREFIX + 'v7';
 const SHELL_URLS = new Set([
   './',
   './index.html',
@@ -19,7 +19,8 @@ const LAZY_3D_URL = new URL('./assets/3d/', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll([...SHELL_URLS]))
+      // An update can arrive before the browser's previously cached HTML expires.
+      .then(cache => cache.addAll([...SHELL_URLS].map(url => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
