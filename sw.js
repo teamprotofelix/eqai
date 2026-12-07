@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'eqai-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v8';
+const CACHE_NAME = CACHE_PREFIX + 'v9';
 const SHELL_URLS = new Set([
   './',
   './index.html',
@@ -8,6 +8,10 @@ const SHELL_URLS = new Set([
   './assets/3d/living-card.css',
   './assets/3d/living-card.js',
   './consultation.jpg',
+  './images/services/ai-invention-office-card.webp',
+  './images/services/ai-spacetime-lab-card.webp',
+  './icons/aio-mark.svg',
+  './icons/github-invertocat.svg',
   './manifest.json',
   './icons/eqai-icon-180.png?v=2',
   './icons/eqai-icon-192.png?v=2',
