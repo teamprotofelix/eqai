@@ -627,6 +627,48 @@
 
         .service-card.is-hidden { display: none; }
 
+        .research-site-link {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            color: inherit;
+            text-decoration: none;
+        }
+        .research-site-link:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: -3px;
+            border-radius: var(--radius);
+        }
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            gap: 0.4rem;
+            min-height: 44px;
+            padding: 0.25rem 0.65rem;
+            border: 1px solid var(--chip-border);
+            border-radius: 10px;
+            color: var(--chip-text);
+            background: var(--chip-bg);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .github-link:hover { text-decoration: underline; }
+        .github-link:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
+        }
+        .github-link::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            mask: url('./icons/github-invertocat.svg') center / contain no-repeat;
+        }
+        [data-theme="light"] .github-link::before { background: #000; }
+        .research-card > .github-link { margin: 0 1.15rem 1rem; }
+
         /* Guide */
         .role-grid,
         .steps {
@@ -914,6 +956,36 @@
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+        .aio-site {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+        .aio-cover {
+            position: relative;
+            max-width: 220px;
+            margin-inline: auto;
+        }
+        .aio-cover > img {
+            display: block;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+        }
+        .aio-mark {
+            position: absolute;
+            inset: auto auto 0.55rem 0.55rem;
+            width: 42px;
+            height: 42px;
+            border: 1px solid #e9cf90;
+            border-radius: 10px;
+            background: url('./icons/aio-mark.svg') center / contain no-repeat;
+        }
+        .partner-card .partner-desc {
+            margin: 0.4rem 0 0.75rem;
+            color: var(--muted);
+            font-weight: 500;
+            font-size: 0.9rem;
         }
 
         footer {
@@ -1407,6 +1479,25 @@
                     <span class="i18n-block-ja">AI開発チーム</span>
                     <span class="grad"> TeamProtoFelix</span>
                 </p>
+            </article>
+            <article class="partner-card" id="card-ai-invention-office">
+                <a class="aio-site" href="https://invention.moip.ai.kr/" target="_blank" rel="noopener noreferrer">
+                    <div class="aio-cover">
+                        <img src="images/services/ai-invention-office-card.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
+                        <span class="aio-mark" aria-hidden="true"></span>
+                    </div>
+                    <p>
+                        <span class="grad i18n-block-ko">AI 발명 특허청 (AIO)</span>
+                        <span class="grad i18n-block-en">AI Invention Office (AIO)</span>
+                        <span class="grad i18n-block-ja">AI発明特許庁 (AIO)</span>
+                    </p>
+                </a>
+                <p class="partner-desc">
+                    <span class="i18n-block-ko">AI의 발명 기여와 그 근거를 기록하고 살펴보는 연구 플랫폼입니다.</span>
+                    <span class="i18n-block-en">A research platform for documenting and exploring AI contributions to inventions.</span>
+                    <span class="i18n-block-ja">AIの発明への貢献とその根拠を記録し、検討する研究プラットフォームです。</span>
+                </p>
+                <a class="github-link" href="https://github.com/teamprotofelix/AI_Invention_Office" target="_blank" rel="noopener noreferrer" aria-label="AI Invention Office (AIO) · GitHub">GitHub</a>
             </article>
         </div>
     </section>
@@ -2082,6 +2173,30 @@
                     ctaEn: 'Explore portal',
                     ctaJa: '実験ポータルを見る',
                     keywords: 'continuity dummy coop ai coop 지식재산처 더미 업무연속성 업무 연속성 재난 훈련 실험 조직 위임 ダミー 業務継続 訓練'
+                },
+                {
+                    id: 'ai-spacetime-lab',
+                    displayOrder: 6,
+                    href: 'https://spacetime.moip.ai.kr/',
+                    github: 'https://github.com/teamprotofelix/AI_Spacetime_Lab',
+                    img: 'images/services/ai-spacetime-lab-card.webp',
+                    labelKo: '연구',
+                    labelEn: 'Research',
+                    labelJa: '研究',
+                    titleKo: 'AI Spacetime Lab',
+                    titleEn: 'AI Spacetime Lab',
+                    titleJa: 'AI Spacetime Lab',
+                    enLabel: 'Physics & Simulation',
+                    descKo: '시뮬레이션으로 상대성이론과 우주론을 탐구하고, 물리 모델의 예측과 인과 구조를 살펴보는 연구·교육 플랫폼입니다.',
+                    descEn: 'Explore relativity and cosmology through simulations and investigate how physical models make predictions and describe causality.',
+                    descJa: 'シミュレーションで相対性理論や宇宙論を学び、物理モデルの予測と因果構造を探る研究・教育プラットフォームです。',
+                    audienceKo: '학습자·연구자',
+                    audienceEn: 'Learners & researchers',
+                    audienceJa: '学習者・研究者',
+                    ctaKo: '실험실 둘러보기',
+                    ctaEn: 'Explore the lab',
+                    ctaJa: 'ラボを見る',
+                    keywords: 'ai spacetime lab genesis 시공간 상대성이론 우주론 물리 시뮬레이션 時空 相対性理論 宇宙論'
                 }
             ];
 
@@ -2106,11 +2221,13 @@
                     const extIcon = external ? ' <i class="fas fa-external-link-alt" aria-hidden="true" style="font-size:0.75em"></i>' : '';
                     const fitClass = r.imgFit === 'contain' ? ' service-thumb--contain' : '';
                     const imgPosStyle = r.imgPos ? ' style="object-position:' + r.imgPos + '"' : '';
-                    return (
-                        '<a class="service-card research-card" href="' + r.href + '" target="' + target + '" rel="' + rel + '"' +
+                    const cardAttributes = ' class="service-card research-card"' +
                         ' id="card-' + r.id + '"' +
-                        ' data-keywords="' + r.keywords.toLowerCase() + ' ' + r.titleKo.toLowerCase() + ' ' + r.titleEn.toLowerCase() + ' ' + r.titleJa.toLowerCase() + '"' +
-                        ' aria-label="' + title + ' · ' + label + (external ? newTab : '') + '">' +
+                        ' data-keywords="' + r.keywords.toLowerCase() + ' ' + r.titleKo.toLowerCase() + ' ' + r.titleEn.toLowerCase() + ' ' + r.titleJa.toLowerCase() + '"';
+                    const siteLink = ' href="' + r.href + '" target="' + target + '" rel="' + rel + '"' +
+                        ' aria-label="' + title + ' · ' + label + (external ? newTab : '') + '">';
+                    return (
+                        (r.github ? '<article' + cardAttributes + '><a class="research-site-link"' + siteLink : '<a' + cardAttributes + siteLink) +
                         '<div class="service-thumb' + fitClass + '">' +
                         (statusClass ? '<span class="badge ' + statusClass + '">' + label + '</span>' : '') +
                         '<img src="' + r.img + '" alt="" width="640" height="360" loading="lazy" decoding="async"' + imgPosStyle +
@@ -2125,7 +2242,9 @@
                         (statusClass ? '' : '<span class="chip research-label">' + label + '</span>') +
                         '<span class="chip">' + audience + '</span></div>' +
                         '<div class="service-cta">' + go + ' →' + extIcon + '</div>' +
-                        '</div></a>'
+                        '</div></a>' +
+                        (r.github ? '<a class="github-link" href="' + r.github + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+                            title + ' · GitHub' + newTab + '">GitHub</a></article>' : '')
                     );
                 }).join('');
             }
@@ -2164,7 +2283,7 @@
                     serviceSearch.value = '';
                     applySearch();
                 }
-                card.focus({ preventScroll: true });
+                (card.querySelector('.research-site-link') || card).focus({ preventScroll: true });
             });
 
             function applySearch() {
