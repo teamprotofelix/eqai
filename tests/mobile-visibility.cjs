@@ -63,7 +63,7 @@ async function readable(card) {
 
 async function allCards(page) {
     const cards = page.locator('.service-card');
-    assert.equal(await cards.count(), 26);
+    assert.equal(await cards.count(), 27);
     for (const card of await cards.all()) await readable(card);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'No horizontal overflow');
 }
@@ -104,8 +104,14 @@ async function screenshot(page, name) {
             assert.equal(await page.locator('#services .section-lead, #services .filter-btn').count(), 0);
             assert.equal(await page.locator('#serviceSearch').isVisible(), true);
             assert.equal(await page.locator('#serviceGrid .service-card').count(), 20);
-            assert.equal(await page.locator('#researchGrid .research-card').count(), 6);
-            const spacetime = page.locator('#researchGrid .research-card').last();
+            const researchCards = page.locator('#researchGrid .research-card');
+            assert.equal(await researchCards.count(), 7);
+            const logos = researchCards.last();
+            assert.equal(await logos.getAttribute('id'), 'card-logos-01');
+            assert.equal(await logos.getAttribute('href'), 'https://logos.moip.ai.kr/');
+            assert.equal(await logos.getAttribute('target'), '_blank');
+            assert.equal(await logos.locator('.service-thumb > .badge-beta').textContent(), '베타');
+            const spacetime = researchCards.nth(5);
             assert.equal(await spacetime.getAttribute('id'), 'card-ai-spacetime-lab');
             assert.equal(await spacetime.locator('.research-site-link').getAttribute('href'), 'https://spacetime.moip.ai.kr/');
             assert.equal(await spacetime.locator('.github-link').getAttribute('href'), 'https://github.com/teamprotofelix/AI_Spacetime_Lab');
@@ -117,7 +123,7 @@ async function screenshot(page, name) {
             await settled(page);
             await readable(page.locator('#serviceGrid .service-card').first());
             await allCards(page);
-            console.log('PASS', name, 'normal-motion initial visit, service anchor and all 26 cards/ancestors/images');
+            console.log('PASS', name, 'normal-motion initial visit, service anchor and all 27 cards/ancestors/images');
 
             for (const lang of ['ko', 'en', 'ja']) {
                 while (await page.getAttribute('html', 'lang') !== lang) await page.locator('#langToggle').click();
@@ -145,7 +151,7 @@ async function screenshot(page, name) {
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 1);
                     await readable(page.locator('#researchGrid #card-continuity-dummy'));
                     await page.locator('#serviceSearch').fill('');
-                    assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 26);
+                    assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 27);
                     await allCards(page);
                     assert.equal(await page.locator('#emptyState').isVisible(), false);
                     if (['viewport-360', 'desktop'].includes(name)) await screenshot(page, name + '-' + lang + '-' + theme);
@@ -207,7 +213,7 @@ async function screenshot(page, name) {
         const match = await links.evaluateAll(stars => stars.every(star =>
             star.getAttribute('aria-label') === document.querySelector(star.hash).querySelector('.card-title').textContent
         ));
-        assert.equal(await links.count(), 26);
+        assert.equal(await links.count(), 27);
         assert.equal(match, true);
         const headline = page.locator('.main-title');
         assert.equal(await headline.textContent(), 'Examination Quality AI');
