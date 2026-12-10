@@ -319,7 +319,7 @@
             font-size: 1.1rem;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .site-nav { gap: 0.45rem; padding-inline: 0.65rem; }
             .nav-actions { gap: 0.3rem; }
             .lang-toggle { padding-inline: 0.45rem; }
@@ -1039,6 +1039,8 @@
     <link rel="stylesheet" href="./assets/3d/living-card.css">
     <script type="module" src="./assets/3d/living-card.js"></script>
 
+    <link rel="stylesheet" href="./assets/ecosystem/gateway.css">
+    <script type="module" src="./assets/ecosystem/gateway.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#services">
@@ -1064,6 +1066,7 @@
             <li><a href="#research" data-nav data-nav-section="research"><span class="i18n-block-ko">연구·전시</span><span class="i18n-block-en">Research</span><span class="i18n-block-ja">研究・展示</span></a></li>
             <li><a href="#guide" data-nav><span class="i18n-block-ko">이용 안내</span><span class="i18n-block-en">Guide</span><span class="i18n-block-ja">ご利用ガイド</span></a></li>
             <li><a href="#tech" data-nav><span class="i18n-block-ko">기술</span><span class="i18n-block-en">Tech</span><span class="i18n-block-ja">技術</span></a></li>
+            <li><a href="#ecosystem" data-nav><span class="i18n-block-ko">생태계</span><span class="i18n-block-en">Ecosystem</span><span class="i18n-block-ja">エコシステム</span></a></li>
             <li><a href="#partners" data-nav><span class="i18n-block-ko">파트너</span><span class="i18n-block-en">Partners</span><span class="i18n-block-ja">パートナー</span></a></li>
         </ul>
 
@@ -1073,7 +1076,7 @@
                 <i class="fas fa-moon" aria-hidden="true"></i>
             </button>
             <button type="button" class="nav-icon-btn living-card-toggle" id="livingCardToggle"
-                    role="switch" aria-label="3D 효과" aria-checked="true" disabled>
+                    role="switch" aria-label="3D 및 동적 그래픽 효과" aria-checked="true" disabled>
                 <span aria-hidden="true">3D</span>
                 <span class="living-card-switch-track" aria-hidden="true"></span>
             </button>
@@ -1440,6 +1443,90 @@
         </div>
     </section>
 
+    <section id="ecosystem" aria-labelledby="ecosystem-title">
+        <div class="ecosystem-gateway">
+            <header class="ecosystem-heading">
+                <h2 id="ecosystem-title"><span class="i18n-block-ko">EQAI 생태계</span><span class="i18n-block-en">EQAI Ecosystem</span><span class="i18n-block-ja">EQAI エコシステム</span></h2>
+                <p class="ecosystem-headline"><span class="i18n-block-ko">지식과 지능이 연결되는 세계.</span><span class="i18n-block-en">Where knowledge and intelligence connect.</span><span class="i18n-block-ja">知識と知能がつながる世界。</span></p>
+                <p class="ecosystem-principles"><span class="i18n-block-ko" lang="en">Knowledge · Intelligence · Evidence · Human Judgment</span><span class="i18n-block-en">Knowledge · Intelligence · Evidence · Human Judgment</span><span class="i18n-block-ja">知識・知能・根拠・人間の判断</span></p>
+            </header>
+            <figure class="ecosystem-map" aria-labelledby="ecosystem-caption" data-motion="off">
+                <div class="ecosystem-graph">
+                    <svg class="ecosystem-constellation" viewBox="0 0 560 316" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <ellipse class="ecosystem-orbit" cx="280" cy="156" rx="207" ry="124"/>
+                        <ellipse class="ecosystem-orbit ecosystem-orbit-inner" cx="280" cy="156" rx="140" ry="82"/>
+                        <path class="ecosystem-guides" d="M26 156H534M280 20V292"/>
+                        <path class="ecosystem-stars" d="M54 67h2m92-29h1m62 54h2m145-38h2m69 13h1m80 1h2m17 111h1M36 198h2m75 71h1m71-32h2m193 22h2m105 17h1m38-50h2"/>
+                        <g data-domain="work">
+                            <path class="ecosystem-connection" d="M280 156L106 98"/>
+                            <circle class="ecosystem-particle" cx="280" cy="156" r="2.4" style="--travel-x:-174px;--travel-y:-58px;--phase:-1s"/>
+                        </g>
+                        <g data-domain="knowledge">
+                            <path class="ecosystem-connection" d="M280 156L280 40"/>
+                            <circle class="ecosystem-particle" cx="280" cy="156" r="2.4" style="--travel-x:0px;--travel-y:-116px;--phase:-3s"/>
+                        </g>
+                        <g data-domain="intelligence">
+                            <path class="ecosystem-connection" d="M280 156L454 98"/>
+                            <circle class="ecosystem-particle" cx="280" cy="156" r="2.4" style="--travel-x:174px;--travel-y:-58px;--phase:-5s"/>
+                        </g>
+                        <g data-domain="research">
+                            <path class="ecosystem-connection" d="M280 156L454 223"/>
+                            <circle class="ecosystem-particle" cx="280" cy="156" r="2.4" style="--travel-x:174px;--travel-y:67px;--phase:-7s"/>
+                        </g>
+                        <g data-domain="learning">
+                            <path class="ecosystem-connection" d="M280 156L106 223"/>
+                            <circle class="ecosystem-particle" cx="280" cy="156" r="2.4" style="--travel-x:-174px;--travel-y:67px;--phase:-9s"/>
+                        </g>
+                        <g data-domain="network">
+                            <path class="ecosystem-connection" d="M280 156L280 274"/>
+                            <circle class="ecosystem-particle" cx="280" cy="156" r="2.4" style="--travel-x:0px;--travel-y:118px;--phase:-11s"/>
+                        </g>
+                    </svg>
+                    <div class="ecosystem-hub" aria-hidden="true"><span>EQAI</span></div>
+                    <button type="button" class="ecosystem-node" data-domain="work" style="--x:18.929%;--y:31.013%"
+                            aria-pressed="false" aria-controls="ecosystem-detail-work" aria-describedby="ecosystem-detail-work">
+                        <span class="i18n-block-ko">실무</span><span class="i18n-block-en">Work</span><span class="i18n-block-ja">実務</span>
+                    </button>
+                    <button type="button" class="ecosystem-node" data-domain="knowledge" style="--x:50.000%;--y:12.658%"
+                            aria-pressed="false" aria-controls="ecosystem-detail-knowledge" aria-describedby="ecosystem-detail-knowledge">
+                        <span class="i18n-block-ko">지식</span><span class="i18n-block-en">Knowledge</span><span class="i18n-block-ja">知識</span>
+                    </button>
+                    <button type="button" class="ecosystem-node" data-domain="intelligence" style="--x:81.071%;--y:31.013%"
+                            aria-pressed="false" aria-controls="ecosystem-detail-intelligence" aria-describedby="ecosystem-detail-intelligence">
+                        <span class="i18n-block-ko">지능</span><span class="i18n-block-en">Intelligence</span><span class="i18n-block-ja">知能</span>
+                    </button>
+                    <button type="button" class="ecosystem-node" data-domain="research" style="--x:81.071%;--y:70.570%"
+                            aria-pressed="false" aria-controls="ecosystem-detail-research" aria-describedby="ecosystem-detail-research">
+                        <span class="i18n-block-ko">연구</span><span class="i18n-block-en">Research</span><span class="i18n-block-ja">研究</span>
+                    </button>
+                    <button type="button" class="ecosystem-node" data-domain="learning" style="--x:18.929%;--y:70.570%"
+                            aria-pressed="false" aria-controls="ecosystem-detail-learning" aria-describedby="ecosystem-detail-learning">
+                        <span class="i18n-block-ko">학습</span><span class="i18n-block-en">Learning</span><span class="i18n-block-ja">学習</span>
+                    </button>
+                    <button type="button" class="ecosystem-node" data-domain="network" style="--x:50.000%;--y:86.709%"
+                            aria-pressed="false" aria-controls="ecosystem-detail-network" aria-describedby="ecosystem-detail-network">
+                        <span class="i18n-block-ko">협력</span><span class="i18n-block-en">Network</span><span class="i18n-block-ja">連携</span>
+                    </button>
+                </div>
+                <div class="ecosystem-details">
+                    <p id="ecosystem-detail-overview"><span class="i18n-block-ko">영역을 선택하면 생태계에서 맡는 역할을 볼 수 있습니다.</span><span class="i18n-block-en">Select a domain to learn its role in the ecosystem.</span><span class="i18n-block-ja">領域を選ぶと、エコシステムでの役割を確認できます。</span></p>
+                    <p id="ecosystem-detail-work" data-domain="work"><span class="i18n-block-ko">지식재산 심사와 품질진단을 지원하고 반복적인 실무를 돕는 도구.</span><span class="i18n-block-en">Tools for IP examination, quality diagnostics and recurring work.</span><span class="i18n-block-ja">知的財産の審査・品質診断や日常の実務を支援するツール。</span></p>
+                    <p id="ecosystem-detail-knowledge" data-domain="knowledge"><span class="i18n-block-ko">진단 기준, 규칙, 근거와 개념을 구조화한 지식 체계.</span><span class="i18n-block-en">A structured body of examination criteria, rules, evidence and concepts.</span><span class="i18n-block-ja">診断基準、ルール、根拠、概念を体系化した知識。</span></p>
+                    <p id="ecosystem-detail-intelligence" data-domain="intelligence"><span class="i18n-block-ko">AI 모델과 에이전트, 기호·문맥 추론을 탐색하는 영역.</span><span class="i18n-block-en">AI models, agents, and symbolic and contextual reasoning.</span><span class="i18n-block-ja">AIモデル、エージェント、記号推論と文脈推論を探る領域。</span></p>
+                    <p id="ecosystem-detail-research" data-domain="research"><span class="i18n-block-ko">독립적인 연구와 실험을 통해 미래 기술을 탐색하는 영역.</span><span class="i18n-block-en">Independent research and experiments exploring emerging technology.</span><span class="i18n-block-ja">独立した研究と実験を通じて将来の技術を探る領域。</span></p>
+                    <p id="ecosystem-detail-learning" data-domain="learning"><span class="i18n-block-ko">교육과 체험을 통해 AI 활용을 익히고 확장하는 공간.</span><span class="i18n-block-en">Education and hands-on experiences for developing AI skills.</span><span class="i18n-block-ja">教育や体験を通じてAIの活用を学び、広げる領域。</span></p>
+                    <p id="ecosystem-detail-network" data-domain="network"><span class="i18n-block-ko">파트너와 외부 연구 커뮤니티가 지식과 검증 방법을 공유하는 영역.</span><span class="i18n-block-en">Partners and external research communities sharing knowledge and methods for verification.</span><span class="i18n-block-ja">パートナーや外部の研究コミュニティが知識と検証方法を共有する領域。</span></p>
+                </div>
+                <figcaption id="ecosystem-caption"><span class="i18n-block-ko">개념도 · 움직임은 영역 간 지식의 연결을 상징합니다.</span><span class="i18n-block-en">Concept map · Motion represents conceptual links between domains.</span><span class="i18n-block-ja">概念図・動きは領域間の知識のつながりを表しています。</span></figcaption>
+            </figure>
+            <p class="ecosystem-description"><span class="i18n-block-ko">독립적으로 발전하는 AI 서비스와 전문 지식, 연구, 학습을 연결합니다. Explorer의 지식 지도와 근거 검색으로 관계를 살펴보고, 근거에 기반한 인간의 판단을 지원하는 EQAI의 방향을 만나보세요.</span><span class="i18n-block-en">EQAI brings together independently developed AI services, expert knowledge, research and learning. Use the Explorer’s knowledge map and evidence search to see how they relate and how EQAI supports informed human judgment.</span><span class="i18n-block-ja">独自に発展するAIサービスと専門知識、研究、学習をつなぎます。Explorerの知識マップと根拠検索で関係をたどり、根拠に基づく人間の判断を支援するEQAIの考え方に触れてください。</span></p>
+            <div class="ecosystem-actions">
+                <a class="ecosystem-primary" href="https://ecosystem.moip.ai.kr/" target="_blank" rel="noopener noreferrer"><span class="i18n-block-ko">생태계 탐색하기</span><span class="i18n-block-en">Explore Ecosystem</span><span class="i18n-block-ja">エコシステムを探索</span><span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/teamprotofelix/EQAI_Ecosystem" target="_blank" rel="noopener noreferrer"><span class="ecosystem-github-icon" aria-hidden="true"></span><span class="i18n-block-ko">GitHub 저장소</span><span class="i18n-block-en">GitHub Repository</span><span class="i18n-block-ja">GitHubリポジトリ</span><span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+
     <!-- Partners -->
     <section id="partners" aria-labelledby="partners-title">
         <div class="section-head">
@@ -1522,6 +1609,10 @@
                 <span class="i18n-block-en">Home</span>
                 <span class="i18n-block-ja">ホーム</span>
             </a>
+        </p>
+        <p class="ecosystem-footer-links">
+            <a href="https://ecosystem.moip.ai.kr/" target="_blank" rel="noopener noreferrer"><span class="i18n-block-ko">EQAI 생태계</span><span class="i18n-block-en">EQAI Ecosystem</span><span class="i18n-block-ja">EQAI エコシステム</span><span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/teamprotofelix/EQAI_Ecosystem" target="_blank" rel="noopener noreferrer"><span class="i18n-block-ko">생태계 GitHub</span><span class="i18n-block-en">Ecosystem GitHub</span><span class="i18n-block-ja">エコシステムのGitHub</span><span aria-hidden="true">↗</span></a>
         </p>
     </footer>
 
@@ -2394,6 +2485,11 @@
                 if (themeToggle) {
                     themeToggle.setAttribute('aria-label', themeToggleLabels(theme, lang)[lang]);
                 }
+                document.getElementById('livingCardToggle').setAttribute('aria-label', {
+                    ko: '3D 및 동적 그래픽 효과',
+                    en: '3D and animated graphics',
+                    ja: '3D・アニメーション効果'
+                }[lang]);
                 setNavToggleAria();
             }
             let savedLang = 'ko';

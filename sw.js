@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'eqai-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v10';
+const CACHE_NAME = CACHE_PREFIX + 'v11';
 const SHELL_URLS = new Set([
   './',
   './index.html',
@@ -7,6 +7,8 @@ const SHELL_URLS = new Set([
   './cosmos.js',
   './assets/3d/living-card.css',
   './assets/3d/living-card.js',
+  './assets/ecosystem/gateway.css',
+  './assets/ecosystem/gateway.js',
   './consultation.jpg',
   './images/services/ai-invention-office-card.webp',
   './images/services/ai-spacetime-lab-card.webp',
