@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'eqai-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v11';
+const CACHE_NAME = CACHE_PREFIX + 'v12';
 const SHELL_URLS = new Set([
   './',
   './index.html',
@@ -47,7 +47,10 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  if (event.request.mode === 'navigate') url.search = '';
+  if (event.request.mode === 'navigate') {
+    url.search = '';
+    url.hash = '';
+  }
   const lazy3D = url.href.startsWith(LAZY_3D_URL) && url.pathname.endsWith('.js');
   if (!SHELL_URLS.has(url.href) && !lazy3D) return;
 

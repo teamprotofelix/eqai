@@ -13,6 +13,11 @@ const languages = {
     en: ['Ecosystem', 'Work', 'Knowledge', 'Intelligence', 'Research', 'Learning', 'Network'],
     ja: ['エコシステム', '実務', '知識', '知能', '研究', '学習', '連携']
 };
+const effectsLabels = {
+    ko: '3D 및 동적 그래픽 효과',
+    en: '3D and animated graphics',
+    ja: '3D・アニメーション効果'
+};
 const targets = [
     'https://ecosystem.moip.ai.kr/',
     'https://github.com/teamprotofelix/EQAI_Ecosystem'
@@ -55,6 +60,7 @@ async function checkLayout(page, width, lang) {
     const navLink = page.locator('#navLinks a[href="#ecosystem"]');
     const nodes = page.locator('.ecosystem-node');
     assert.deepEqual(await nodes.allInnerTexts(), languages[lang].slice(1));
+    assert.equal(await page.locator('#livingCardToggle').getAttribute('aria-label'), effectsLabels[lang]);
     assert.equal(await page.locator('#tech + #ecosystem + #partners').count(), 1);
     if (await menu.isVisible()) await menu.click();
     assert.equal(await navLink.innerText(), languages[lang][0]);
@@ -182,8 +188,13 @@ async function checkInteraction(browser) {
         assert.equal(await toggle.getAttribute('aria-checked'), 'false');
         await motion(page, 'off');
         await page.reload({ waitUntil: 'domcontentloaded' });
+        await toggle.waitFor({ state: 'visible' });
+        await page.waitForFunction(() => !document.getElementById('livingCardToggle').disabled);
+        assert.equal(await toggle.getAttribute('aria-checked'), 'false');
         await motion(page, 'off');
         await toggle.click();
+        assert.equal(await toggle.getAttribute('aria-checked'), 'true');
+        await page.locator('#navLinks a[href="#ecosystem"]').click();
         await motion(page, 'running');
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await motion(page, 'off');
@@ -267,14 +278,18 @@ async function checkOffline(browser) {
         await page.waitForFunction(async () => {
             if (!navigator.serviceWorker.controller) return false;
             const keys = await caches.keys();
-            return keys.includes('eqai-shell-v11') && !keys.includes('eqai-shell-v10');
+            return keys.includes('eqai-shell-v12') && !keys.includes('eqai-shell-v10');
         });
         await context.setOffline(true);
-        await page.reload({ waitUntil: 'domcontentloaded' });
+        const cachedPage = await page.reload({ waitUntil: 'domcontentloaded' });
+        assert.equal(cachedPage.fromServiceWorker(), true);
         assert.equal(await page.locator('#ecosystem').isVisible(), true);
         await page.waitForFunction(() => document.querySelector('.ecosystem-map')?.dataset.initialized === 'true');
         assert.notEqual(await page.locator('.ecosystem-node').first().evaluate(node => getComputedStyle(node).position), 'static');
         assert.equal(await page.locator('.service-card').count(), 27);
+        const cachedDeepLink = await page.goto(sectionUrl('lang=en', 'ecosystem'), { waitUntil: 'domcontentloaded' });
+        assert.equal(cachedDeepLink.fromServiceWorker(), true);
+        assert.equal(await page.locator('#ecosystem-title').innerText(), 'EQAI ECOSYSTEM');
         assert.deepEqual(errors, []);
         console.log('Service worker activation, obsolete cache cleanup and offline HTML, CSS and JS passed.');
     } finally {

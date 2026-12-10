@@ -2,7 +2,11 @@ const KEY = 'eqai-living-card-mode';
 const scenes = {
     'case-management': async () => (await import('./scenes/case-management.js')).createCaseManagement
 };
-const toggleLabels = { ko: '3D 효과', en: '3D effects', ja: '3D効果' };
+const toggleLabels = {
+    ko: '3D 및 동적 그래픽 효과',
+    en: '3D and animated graphics',
+    ja: '3D・アニメーション効果'
+};
 const toggle = document.getElementById('livingCardToggle');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const debug = new URLSearchParams(location.search).get('debug3d') === '1' ? document.createElement('pre') : null;
