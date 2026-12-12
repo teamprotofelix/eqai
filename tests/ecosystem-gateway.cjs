@@ -271,6 +271,7 @@ async function checkOffline(browser) {
             if (sessionStorage.getItem('eqai-test-seeded')) return;
             sessionStorage.setItem('eqai-test-seeded', '1');
             caches.open('eqai-shell-v10');
+            caches.open('eqai-shell-v12');
         }
     );
     try {
@@ -278,7 +279,7 @@ async function checkOffline(browser) {
         await page.waitForFunction(async () => {
             if (!navigator.serviceWorker.controller) return false;
             const keys = await caches.keys();
-            return keys.includes('eqai-shell-v12') && !keys.includes('eqai-shell-v10');
+            return keys.includes('eqai-shell-v13') && !keys.includes('eqai-shell-v10') && !keys.includes('eqai-shell-v12');
         });
         await context.setOffline(true);
         const cachedPage = await page.reload({ waitUntil: 'domcontentloaded' });
