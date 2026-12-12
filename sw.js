@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'eqai-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v10';
+const CACHE_NAME = CACHE_PREFIX + 'v13';
 const SHELL_URLS = new Set([
   './',
   './index.html',
@@ -7,6 +7,8 @@ const SHELL_URLS = new Set([
   './cosmos.js',
   './assets/3d/living-card.css',
   './assets/3d/living-card.js',
+  './assets/ecosystem/gateway.css',
+  './assets/ecosystem/gateway.js',
   './consultation.jpg',
   './images/services/ai-invention-office-card.webp',
   './images/services/ai-spacetime-lab-card.webp',
@@ -45,7 +47,10 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  if (event.request.mode === 'navigate') url.search = '';
+  if (event.request.mode === 'navigate') {
+    url.search = '';
+    url.hash = '';
+  }
   const lazy3D = url.href.startsWith(LAZY_3D_URL) && url.pathname.endsWith('.js');
   if (!SHELL_URLS.has(url.href) && !lazy3D) return;
 
