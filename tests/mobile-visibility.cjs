@@ -282,7 +282,14 @@ async function screenshot(page, name) {
         }), [10, 10, 'rgba(16, 185, 129, 0.9)']);
         const reviewer = page.locator('#card-quri-reviewer');
         const checklist = page.locator('#card-quri-checklist');
-        assert.deepEqual(await reviewer.evaluate(element => [element.previousElementSibling.id, element.nextElementSibling.id]), ['card-claimscheck', 'card-quri-checklist']);
+        assert.deepEqual(await reviewer.evaluate(element => [element.previousElementSibling.id, element.nextElementSibling.id]), ['card-prompt-manager', 'card-quri-checklist']);
+        assert.deepEqual(await page.locator('#serviceGrid .service-card').evaluateAll(cards => cards.slice(-3).map(card => card.id)),
+            ['card-notice', 'card-search-agent', 'card-claimscheck']);
+        for (const id of ['search-agent', 'claimscheck']) {
+            const card = page.locator('#card-' + id);
+            assert.equal(await card.getAttribute('href'), 'paused/' + id + '.html');
+            assert.equal(await card.locator('.badge-paused').textContent(), '일시정지');
+        }
         assert.equal(await checklist.evaluate(element => element.nextElementSibling.id), 'card-arcade');
         for (const [card, href] of [[reviewer, 'https://aireviewer.moip.ai.kr/'], [checklist, 'https://checklist.moip.ai.kr/']]) {
             assert.equal(await card.getAttribute('href'), href);
