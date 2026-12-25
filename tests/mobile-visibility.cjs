@@ -159,6 +159,10 @@ async function screenshot(page, name) {
                     await page.locator('#serviceSearch').fill('');
                     assert.equal(await page.locator('.service-card:not(.is-hidden)').count(), 27);
                     await allCards(page);
+                    const retired = page.locator('#card-quality');
+                    assert.equal(await retired.locator('.badge-paused').textContent(), { ko: '운영중단', en: 'Discontinued', ja: '運営終了' }[lang]);
+                    assert.equal(await retired.getAttribute('href'), 'paused/quality.html');
+                    assert.equal(await retired.evaluate(e => e.previousElementSibling.id), 'card-claimscheck');
                     assert.equal(await page.locator('#emptyState').isVisible(), false);
                     if (['viewport-360', 'desktop'].includes(name)) await screenshot(page, name + '-' + lang + '-' + theme);
                 }
@@ -210,6 +214,18 @@ async function screenshot(page, name) {
                 const destination = await opening; await destination.waitForLoadState();
                 assert.equal(destination.url(), href); await destination.close();
             }
+            await page.locator('#card-quality').click();
+            await page.waitForURL(base + '/paused/quality.html');
+            await page.locator('#notice-title').waitFor();
+            assert.match(await page.locator('#notice-message').innerText(), /Anthropic.*ChatGPT/);
+            assert.equal(await page.locator('#api-sprite').evaluate(async img => { await img.decode(); return img.naturalWidth > 1000 && img.naturalHeight > 700; }), true);
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+            await page.locator('[data-step="3"]').click();
+            assert.equal(await page.locator('#sprite-stage').getAttribute('data-frame'), '3');
+            await page.locator('#replay').click();
+            assert.equal(await page.locator('#sprite-stage').getAttribute('data-frame'), '0');
+            await page.locator('#return-link').click();
+            await page.waitForURL(base + '/#services');
             assert.deepEqual(errors, []); assert.deepEqual(failed, []);
             console.log('PASS', name, '6 language/theme combinations, search, anchors, reload, history, resize, tab return, keyboard, no local errors');
             await context.close();
@@ -296,8 +312,15 @@ async function screenshot(page, name) {
         const reviewer = page.locator('#card-quri-reviewer');
         const checklist = page.locator('#card-quri-checklist');
         assert.deepEqual(await reviewer.evaluate(element => [element.previousElementSibling.id, element.nextElementSibling.id]), ['card-prompt-manager', 'card-quri-checklist']);
-        assert.deepEqual(await page.locator('#serviceGrid .service-card').evaluateAll(cards => cards.slice(-3).map(card => card.id)),
-            ['card-notice', 'card-search-agent', 'card-claimscheck']);
+        assert.deepEqual(await page.locator('#serviceGrid .service-card').evaluateAll(cards => cards.slice(-4).map(card => card.id)),
+            ['card-notice', 'card-search-agent', 'card-claimscheck', 'card-quality']);
+        const retired = page.locator('#card-quality');
+        assert.equal(await retired.getAttribute('href'), 'paused/quality.html');
+        assert.equal(await retired.getAttribute('target'), '_self');
+        assert.equal(await retired.getAttribute('data-status'), 'discontinued');
+        assert.equal(await retired.locator('.badge-paused').textContent(), '운영중단');
+        assert.equal(await retired.locator('.badge-paused').evaluate(e => getComputedStyle(e).backgroundColor), 'rgba(100, 116, 139, 0.95)');
+        assert.equal(await page.locator('a[href^="https://quality.moip.ai.kr"]').count(), 0);
         for (const id of ['search-agent', 'claimscheck']) {
             const card = page.locator('#card-' + id);
             assert.equal(await card.getAttribute('href'), 'paused/' + id + '.html');

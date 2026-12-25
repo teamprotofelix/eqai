@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c1527">
+    <title>진단관 지원 AI 운영중단 안내 | EQAI</title>
+    <link rel="icon" href="../icons/eqai-icon-192.png?v=2">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0c1527; --surface: #111f35; --ink: #f1f5fb; --muted: #a9b8cb;
+            --line: #34435a; --accent: #71d9d1; --button: #8ce6dc; --button-text: #102c31;
+            --badge-bg: #384454; --badge-ink: #f1f5f9;
+            --shadow: 0 24px 72px rgba(0, 0, 0, .24);
+        }
+        html[data-theme="light"] {
+            color-scheme: light;
+            --bg: #eef3f8; --surface: #ffffff; --ink: #142337; --muted: #50647b;
+            --line: #d6e0eb; --accent: #007a70; --button: #126e68; --button-text: #fff;
+            --badge-bg: #66758a; --badge-ink: #fff;
+            --shadow: 0 24px 72px rgba(35, 56, 82, .12);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            background: radial-gradient(ellipse at 80% 12%, #21b4b31a, transparent 45%), var(--bg);
+            font-family: "IBM Plex Sans KR", "Malgun Gothic", "Noto Sans", system-ui, sans-serif;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+        button, a { font: inherit; }
+        button { cursor: pointer; }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+        .wrap { width: min(1220px, calc(100% - 48px)); margin-inline: auto; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; letter-spacing: .025em; }
+        .brand img { width: 36px; height: 36px; border-radius: 10px; }
+        .brand small { font-weight: 600; color: var(--muted); }
+        main { min-height: calc(100vh - 102px); display: grid; align-items: center; padding-block: clamp(32px, 7vh, 88px); }
+        .notice-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+        .notice-copy { min-width: 0; }
+        .status { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-ink); padding: 6px 14px; font-size: .83rem; font-weight: 750; }
+        .status::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: currentColor; }
+        h1 { margin: 20px 0; font-size: clamp(2rem, 4.4vw, 3.7rem); letter-spacing: -.045em; line-height: 1.17; word-break: keep-all; }
+        #notice-message { margin: 0; max-width: 35em; color: var(--muted); font-size: clamp(1rem, 1.65vw, 1.19rem); line-height: 1.85; word-break: keep-all; }
+        .return-link { display: inline-flex; align-items: center; justify-content: center; gap: 12px; color: var(--button-text); background: var(--button); border-radius: 12px; padding: 13px 20px; margin-top: 32px; min-height: 48px; text-decoration: none; font-weight: 750; }
+        .return-link:hover { filter: brightness(.93); }
+        .visual { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--line); background: var(--surface); border-radius: 26px; box-shadow: var(--shadow); }
+        .api-labels { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 12px; }
+        .api-label { display: inline-flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 700; padding: 7px 11px; background: #263449; border: 1px solid #48586e; color: #f7fafc; border-radius: 10px; }
+        .api-label i { flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; background: #f7ae91; }
+        .api-label:nth-child(2) i { background: #72d7b1; }
+        .api-label[data-connected="false"] i { background: #9aa9ba; border: 2px solid #6b7887; }
+        #sprite-stage { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; isolation: isolate; border-radius: 16px; background: #13223a; }
+        #api-sprite { position: absolute; inset: 0 auto auto 0; display: block; width: 200%; height: 200%; max-width: none; object-fit: fill; pointer-events: none; user-select: none; transform: translate(-50%, -50%); }
+        #sprite-stage[data-frame="0"] #api-sprite { transform: translate(0, 0); }
+        #sprite-stage[data-frame="1"] #api-sprite { transform: translate(-50%, 0); }
+        #sprite-stage[data-frame="2"] #api-sprite { transform: translate(0, -50%); }
+        #sprite-stage[data-frame="3"] #api-sprite { transform: translate(-50%, -50%); }
+        figcaption { padding: 12px 4px 2px; }
+        #frame-caption { display: block; text-align: center; font-weight: 720; font-size: clamp(.92rem, 1.4vw, 1.05rem); color: var(--ink); min-height: 2.65em; margin: 0 4px 10px; }
+        .controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+        .steps { display: flex; align-items: center; gap: 6px; }
+        .step { border: 1px solid var(--line); border-radius: 50%; width: 36px; height: 36px; padding: 0; background: transparent; color: var(--muted); font-weight: 750; }
+        .step[aria-pressed="true"] { border-color: var(--accent); color: var(--button-text); background: var(--button); }
+        #replay { border: 1px solid var(--line); border-radius: 10px; min-height: 38px; padding: 5px 12px; background: transparent; color: var(--ink); font-weight: 700; white-space: nowrap; }
+        #replay:hover, .step:hover { border-color: var(--accent); }
+        [hidden] { display: none !important; }
+        @media (max-width: 780px) {
+            .wrap { width: min(600px, calc(100% - 32px)); }
+            header { padding-block: 16px; }
+            main { padding-block: 30px; min-height: auto; }
+            .notice-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+            h1 { margin-block: 14px; font-size: clamp(1.9rem, 7vw, 2.65rem); }
+            .return-link { margin-top: 20px; }
+            .visual { border-radius: 20px; padding: 10px; }
+        }
+        @media (max-width: 380px) {
+            .brand small { display: none; }
+            .step { width: 32px; height: 32px; }
+            .api-label { font-size: .76rem; padding: 5px 8px; }
+            .controls { gap: 8px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="wrap">
+        <a class="brand" href="../#services" aria-label="EQAI Center">
+            <img src="../icons/eqai-icon-192.png?v=2" alt="" width="36" height="36">
+            <span>EQAI <small>· Examination Quality AI</small></span>
+        </a>
+    </header>
+    <main class="wrap">
+        <div class="notice-layout">
+            <section class="notice-copy" aria-labelledby="notice-title">
+                <span class="status" id="status-label">운영중단</span>
+                <h1 id="notice-title">진단관 지원 AI<br>운영중단 안내</h1>
+                <p id="notice-message">Anthropic과 ChatGPT의 API 서비스로 제공하였던 진단관 지원 AI 서비스는 다른 AI 서비스와 병합되어 더 이상 서비스를 제공하지 않습니다.</p>
+                <a id="return-link" class="return-link" href="../#services"><span aria-hidden="true">←</span> <span id="return-label">EQAI 서비스 목록으로 돌아가기</span></a>
+            </section>
+            <figure class="visual">
+                <div class="api-labels" id="api-labels" aria-label="진단관 지원 AI의 기존 API 연결">
+                    <span class="api-label" data-connected="false"><i aria-hidden="true"></i>Anthropic API</span>
+                    <span class="api-label" data-connected="false"><i aria-hidden="true"></i>ChatGPT API</span>
+                </div>
+                <div id="sprite-stage" data-frame="3">
+                    <img id="api-sprite" src="quality-api-transition.webp" alt="두 API 케이블이 분리되고 작은 진단관 지원 AI 로봇이 다른 AI 서비스와 합류하는 삽화" width="1536" height="1024" decoding="async">
+                </div>
+                <figcaption>
+                    <span id="frame-caption">다른 AI 서비스와 통합되었습니다.</span>
+                    <div class="controls" id="controls" hidden>
+                        <div class="steps" role="group" id="step-group" aria-label="장면 선택">
+                            <button class="step" type="button" data-step="0" aria-pressed="false">1</button>
+                            <button class="step" type="button" data-step="1" aria-pressed="false">2</button>
+                            <button class="step" type="button" data-step="2" aria-pressed="false">3</button>
+                            <button class="step" type="button" data-step="3" aria-pressed="true">4</button>
+                        </div>
+                        <button id="replay" type="button">↻ 다시 보기</button>
+                    </div>
+                </figcaption>
+            </figure>
+        </div>
+    </main>
+    <script>
+        (() => {
+            const words = {
+                ko: {
+                    status: '운영중단', title: '진단관 지원 AI', subtitle: '운영중단 안내',
+                    message: 'Anthropic과 ChatGPT의 API 서비스로 제공하였던 진단관 지원 AI 서비스는 다른 AI 서비스와 병합되어 더 이상 서비스를 제공하지 않습니다.',
+                    back: 'EQAI 서비스 목록으로 돌아가기', replay: '↻ 다시 보기', pause: 'Ⅱ 일시정지',
+                    group: '장면 선택', api: '진단관 지원 AI의 기존 API 연결',
+                    frames: ['두 API를 연결해 진단관 지원 AI를 제공했습니다.', '기존 API 연결을 분리합니다.', '진단관 지원 AI의 독립 서비스가 종료됩니다.', '다른 AI 서비스와 통합되었습니다.'],
+                    alt: '두 API 케이블이 분리되고 작은 진단관 지원 AI 로봇이 다른 AI 서비스와 합류하는 삽화'
+                },
+                en: {
+                    status: 'Discontinued', title: 'Diagnosis Support AI', subtitle: 'Service discontinued',
+                    message: 'Diagnosis Support AI, previously provided through Anthropic and ChatGPT API services, has been integrated with other AI services and is no longer offered as a standalone service.',
+                    back: 'Return to EQAI services', replay: '↻ Replay', pause: 'Ⅱ Pause',
+                    group: 'Choose a scene', api: 'Former API connections for Diagnosis Support AI',
+                    frames: ['Diagnosis Support AI was connected to both APIs.', 'The former API connections are unplugged.', 'Standalone Diagnosis Support AI service ends.', 'The service has been integrated with other AI services.'],
+                    alt: 'Illustration of two API cables disconnecting and a small Diagnosis Support AI robot joining another AI service'
+                },
+                ja: {
+                    status: '運営終了', title: '診断官支援AI', subtitle: '運営終了のお知らせ',
+                    message: 'AnthropicとChatGPTのAPIサービスを利用して提供していた診断官支援AIは、他のAIサービスに統合され、単独サービスの提供を終了しました。',
+                    back: 'EQAIサービス一覧に戻る', replay: '↻ もう一度見る', pause: 'Ⅱ 一時停止',
+                    group: 'シーンを選択', api: '診断官支援AIの従来のAPI接続',
+                    frames: ['2つのAPIに接続して診断官支援AIを提供していました。', '従来のAPI接続を解除します。', '診断官支援AIの単独サービスが終了します。', '他のAIサービスに統合されました。'],
+                    alt: '2本のAPIケーブルが外れ、小さな診断官支援AIロボットが他のAIサービスに合流するイラスト'
+                }
+            };
+            const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const params = new URLSearchParams(location.search);
+            let lang = 'ko';
+            let theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            try { lang = localStorage.getItem('moip_lang') || lang; theme = localStorage.getItem('moip_theme') || theme; } catch (_) {}
+            if (Object.hasOwn(words, params.get('lang'))) lang = params.get('lang');
+            if (!Object.hasOwn(words, lang)) lang = 'ko';
+            if (['light', 'dark'].includes(params.get('theme'))) theme = params.get('theme');
+            if (!['light', 'dark'].includes(theme)) theme = 'dark';
+            const copy = words[lang];
+            document.documentElement.lang = lang;
+            document.documentElement.dataset.theme = theme;
+            document.title = copy.title + ' · ' + copy.subtitle + ' | EQAI';
+            const byId = id => document.getElementById(id);
+            byId('notice-title').replaceChildren(document.createTextNode(copy.title), document.createElement('br'), document.createTextNode(copy.subtitle));
+            byId('status-label').textContent = copy.status;
+            byId('notice-message').textContent = copy.message;
+            byId('return-label').textContent = copy.back;
+            byId('step-group').setAttribute('aria-label', copy.group);
+            byId('api-labels').setAttribute('aria-label', copy.api);
+            byId('api-sprite').alt = copy.alt;
+            const stage = byId('sprite-stage');
+            const buttons = [...document.querySelectorAll('[data-step]')];
+            const labels = [...document.querySelectorAll('.api-label')];
+            const replay = byId('replay');
+            let frame = 3;
+            let timer = null;
+            let playing = false;
+            let interacted = false;
+            function show(index) {
+                frame = index;
+                stage.dataset.frame = String(index);
+                byId('frame-caption').textContent = copy.frames[index];
+                labels.forEach(label => { label.dataset.connected = String(index === 0); });
+                buttons.forEach((button, i) => {
+                    button.setAttribute('aria-pressed', String(i === index));
+                    button.setAttribute('aria-label', copy.frames[i]);
+                });
+            }
+            function stop() {
+                clearTimeout(timer); timer = null; playing = false;
+                replay.textContent = copy.replay;
+            }
+            function start() {
+                stop(); show(0);
+                if (motion.matches) return;
+                playing = true; replay.textContent = copy.pause;
+                const next = () => {
+                    if (!playing) return;
+                    show(frame + 1);
+                    if (frame === 3) stop();
+                    else timer = setTimeout(next, 1550);
+                };
+                timer = setTimeout(next, 1550);
+            }
+            buttons.forEach((button, i) => button.addEventListener('click', () => { interacted = true; stop(); show(i); }));
+            replay.addEventListener('click', () => { interacted = true; playing ? stop() : start(); });
+            motion.addEventListener('change', () => { if (motion.matches) { stop(); show(3); } });
+            show(3);
+            byId('controls').hidden = false;
+            if (!motion.matches) {
+                // Start only once the high-resolution sprite has loaded; no repeated autoplay.
+                byId('api-sprite').decode().then(() => {
+                    if (!motion.matches && !interacted && frame === 3 && !playing) start();
+                }).catch(() => {});
+            }
+        })();
+    </script>
+</body>
+</html>
