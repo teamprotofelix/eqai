@@ -273,6 +273,7 @@ async function checkOffline(browser) {
             caches.open('eqai-shell-v10');
             caches.open('eqai-shell-v12');
             caches.open('eqai-shell-v13');
+            caches.open('eqai-shell-v14');
         }
     );
     try {
@@ -280,7 +281,7 @@ async function checkOffline(browser) {
         await page.waitForFunction(async () => {
             if (!navigator.serviceWorker.controller) return false;
             const keys = await caches.keys();
-            return keys.includes('eqai-shell-v14') && !keys.includes('eqai-shell-v10') && !keys.includes('eqai-shell-v12') && !keys.includes('eqai-shell-v13');
+            return keys.includes('eqai-shell-v15') && !keys.includes('eqai-shell-v10') && !keys.includes('eqai-shell-v12') && !keys.includes('eqai-shell-v13') && !keys.includes('eqai-shell-v14');
         });
         await context.setOffline(true);
         const cachedPage = await page.reload({ waitUntil: 'domcontentloaded' });
@@ -294,8 +295,11 @@ async function checkOffline(browser) {
         const cachedDeepLink = await page.goto(sectionUrl('lang=en', 'ecosystem'), { waitUntil: 'domcontentloaded' });
         assert.equal(cachedDeepLink.fromServiceWorker(), true);
         assert.equal(await page.locator('#ecosystem-title').innerText(), 'EQAI ECOSYSTEM');
+        const notice = await page.goto(new URL('paused/quality.html', url).href, { waitUntil: 'domcontentloaded' });
+        assert.equal(notice.fromServiceWorker(), true);
+        assert.equal(await page.locator('#api-sprite').evaluate(async img => { await img.decode(); return img.naturalWidth > 1000; }), true);
         assert.deepEqual(errors, []);
-        console.log('Service worker activation, obsolete cache cleanup and offline HTML, CSS and JS passed.');
+        console.log('Service worker activation, obsolete cache cleanup and offline HTML, CSS, JS and retirement notice passed.');
     } finally {
         await context.close();
     }

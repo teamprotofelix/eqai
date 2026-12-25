@@ -568,10 +568,12 @@
             margin: 1.75rem auto 0;
         }
         .is-hidden { display: none !important; }
-        .service-card[data-status="paused"] {
+        .service-card[data-status="paused"],
+        .service-card[data-status="discontinued"] {
             opacity: 0.92;
         }
-        .service-card[data-status="paused"] .service-thumb {
+        .service-card[data-status="paused"] .service-thumb,
+        .service-card[data-status="discontinued"] .service-thumb {
             filter: grayscale(0.25);
         }
 
@@ -1232,14 +1234,14 @@
                     <span class="i18n-block-ja"> 診断官</span>
                 </h3>
                 <p>
-                    <span class="i18n-block-ko">오늘의 심사품질 → 진단관 지원 AI → 청구범위 리뷰 순으로 업무 루프를 구성하세요.</span>
-                    <span class="i18n-block-en">Start with Daily Quality → Diagnosis AI → Claims Review.</span>
-                    <span class="i18n-block-ja">「今日の審査品質」→「診断官支援AI」→「特許請求の範囲レビュー」の順に業務ループを構成しましょう。</span>
+                    <span class="i18n-block-ko">AI 진단시스템의 운영 방식을 살펴보고 청구범위 리뷰 등 필요한 심사품질 서비스를 활용하세요.</span>
+                    <span class="i18n-block-en">Explore the AI diagnosis workflow and use examination-quality services such as Claims Review.</span>
+                    <span class="i18n-block-ja">AI診断システムの運用方法を確認し、特許請求の範囲レビューなどの審査品質サービスを活用しましょう。</span>
                 </p>
-                <a href="https://quality.moip.ai.kr" target="_blank" rel="noopener noreferrer">
-                    <span class="i18n-block-ko">진단관 지원 AI 열기 →</span>
-                    <span class="i18n-block-en">Open Diagnosis AI →</span>
-                    <span class="i18n-block-ja">診断官支援AIを開く →</span>
+                <a href="ambient-ai.html">
+                    <span class="i18n-block-ko">AI 진단시스템 운영 방식 보기 →</span>
+                    <span class="i18n-block-en">Explore AI diagnosis workflow →</span>
+                    <span class="i18n-block-ja">AI診断の運用方法を見る →</span>
                 </a>
             </article>
             <article class="role-card">
@@ -1775,27 +1777,6 @@
                     keywords: '심사품질 KIPRIS 통지서 스킬 아카이브 규칙 LLM skill archive notice review expert rules 審査品質 診断 通知書 スキル アーカイブ 規則'
                 },
                 {
-                    id: 'quality',
-                    displayOrder: 5,
-                    href: 'https://quality.moip.ai.kr',
-                    img: 'aiconnect.jpg',
-                    badge: 'live',
-                    badgeKo: '운영 중',
-                    badgeEn: 'Live',
-                    badgeJa: '運営中',
-                    titleKo: '진단관 지원 AI',
-                    titleEn: 'Diagnosis Support AI',
-                    titleJa: '診断官支援AI',
-                    enLabel: 'EQAI Core',
-                    descKo: '심사품질 진단을 위한 전용 AI 업무 동반자입니다.',
-                    descEn: 'Dedicated AI companion for examination quality diagnosis.',
-                    descJa: '審査品質診断のための専用AI業務パートナーです。',
-                    audienceKo: '진단관',
-                    audienceEn: 'QA officers',
-                    audienceJa: '診断官',
-                    keywords: 'quality diagnosis 진단관 지원'
-                },
-                {
                     id: 'ambient-ai',
                     displayOrder: 5.5,
                     href: 'ambient-ai.html',
@@ -2082,6 +2063,30 @@
                     audienceEn: 'Patent practice',
                     audienceJa: '特許実務',
                     keywords: '일시정지 claimscheck claims check 청구항 분해기 청구범위 구성요소 종속 심사'
+                },
+                {
+                    id: 'quality',
+                    displayOrder: 19,
+                    href: 'paused/quality.html',
+                    img: 'aiconnect.jpg',
+                    badge: 'discontinued',
+                    badgeKo: '운영중단',
+                    badgeEn: 'Discontinued',
+                    badgeJa: '運営終了',
+                    titleKo: '진단관 지원 AI',
+                    titleEn: 'Diagnosis Support AI',
+                    titleJa: '診断官支援AI',
+                    enLabel: 'EQAI Core',
+                    descKo: '다른 AI 서비스와 병합되어 독립 서비스 운영이 종료되었습니다.',
+                    descEn: 'Merged into other AI services; standalone operation has ended.',
+                    descJa: '他のAIサービスに統合され、単独サービスの運営を終了しました。',
+                    audienceKo: '진단관',
+                    audienceEn: 'QA officers',
+                    audienceJa: '診断官',
+                    ctaKo: '운영중단 안내',
+                    ctaEn: 'Discontinuation notice',
+                    ctaJa: '運営終了のお知らせ',
+                    keywords: 'quality diagnosis 진단관 지원 운영중단 discontinued 運営終了 Anthropic ChatGPT API'
                 }
             ];
 
@@ -2091,7 +2096,8 @@
                 new: 'badge-new',
                 event: 'badge-event',
                 experimental: 'badge-experimental',
-                paused: 'badge-paused'
+                paused: 'badge-paused',
+                discontinued: 'badge-paused'
             };
 
             function isExternal(href) {

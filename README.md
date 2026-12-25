@@ -57,7 +57,7 @@ The portal organizes services for everyday examination and assessment work, rese
 | [Case Management](https://consultation.moip.ai.kr/) | Manage and share examination and assessment cases |
 | [Assessment Criteria Archive](https://eqrules.moip.ai.kr/) | Access assessment guidelines and criteria |
 | [Assessment Sheet](https://sheet.eqai-6414.chatgpt.site/) | Record findings, manage assessment records and view statistics |
-| [Diagnosis Support AI](https://quality.moip.ai.kr/) | AI assistance for quality assessment |
+| [Diagnosis Support AI — discontinued](https://eqai.moip.ai.kr/paused/quality.html) | Standalone service ended following integration with other AI services |
 | [Marie AI Control Center](https://marie-control-center.inwardis.chatgpt.site/) | AI workspace integrating PEQ Rule Engine and KIPRIS PLUS |
 | [Examination Quality Skill Archive](https://skill.inwardis.chatgpt.site/) | Expert-rule and LLM-guided notice-review skills |
 | [Claims Review System](https://claims.moip.ai.kr/) | AI-assisted patent claim drafting and review |
