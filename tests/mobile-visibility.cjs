@@ -104,6 +104,12 @@ async function screenshot(page, name) {
             assert.equal(await page.locator('#services .section-lead, #services .filter-btn').count(), 0);
             assert.equal(await page.locator('#serviceSearch').isVisible(), true);
             assert.equal(await page.locator('#serviceGrid .service-card').count(), 20);
+            for (const [id, href] of [['cases', 'https://consultation.moip.ai.kr/'], ['openmodel', 'https://open.moip.ai.kr/']]) {
+                const service = page.locator('#card-' + id);
+                assert.equal(await service.getAttribute('href'), href);
+                assert.equal(await service.getAttribute('target'), '_blank');
+                assert.equal(await service.getAttribute('rel'), 'noopener noreferrer');
+            }
             const researchCards = page.locator('#researchGrid .research-card');
             assert.equal(await researchCards.count(), 7);
             const logos = researchCards.last();
@@ -197,6 +203,13 @@ async function screenshot(page, name) {
             const surveyOpened = page.waitForEvent('popup'); await page.keyboard.press('Enter');
             const surveyPopup = await surveyOpened; await surveyPopup.waitForLoadState();
             assert.equal(surveyPopup.url(), 'https://query.eqai-6414.chatgpt.site/'); await surveyPopup.close();
+            for (const [id, href] of [['cases', 'https://consultation.moip.ai.kr/'], ['openmodel', 'https://open.moip.ai.kr/']]) {
+                const service = page.locator('#card-' + id);
+                await service.focus();
+                const opening = page.waitForEvent('popup'); await page.keyboard.press('Enter');
+                const destination = await opening; await destination.waitForLoadState();
+                assert.equal(destination.url(), href); await destination.close();
+            }
             assert.deepEqual(errors, []); assert.deepEqual(failed, []);
             console.log('PASS', name, '6 language/theme combinations, search, anchors, reload, history, resize, tab return, keyboard, no local errors');
             await context.close();

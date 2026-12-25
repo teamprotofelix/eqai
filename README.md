@@ -54,7 +54,7 @@ The portal organizes services for everyday examination and assessment work, rese
 | Service | Purpose |
 | --- | --- |
 | [Daily Examination Quality](https://eqai.moip.ai.kr/notice/) | Quality issues and daily briefings |
-| [Case Management](https://welcome.moip.ai.kr/) | Manage and share examination and assessment cases |
+| [Case Management](https://consultation.moip.ai.kr/) | Manage and share examination and assessment cases |
 | [Assessment Criteria Archive](https://eqrules.moip.ai.kr/) | Access assessment guidelines and criteria |
 | [Assessment Sheet](https://sheet.eqai-6414.chatgpt.site/) | Record findings, manage assessment records and view statistics |
 | [Diagnosis Support AI](https://quality.moip.ai.kr/) | AI assistance for quality assessment |
@@ -66,7 +66,7 @@ The portal organizes services for everyday examination and assessment work, rese
 | [Patent Exam Prompt Manager](https://pm.moip.ai.kr/) | Manage patent and utility model examination prompts |
 | [Quri AI Review Lead](https://aireviewer.moip.ai.kr/) | Identify potential examination issues using past assessment findings |
 | [Quri's Examination Checklist](https://checklist.moip.ai.kr/) | Self-check against recurring mistakes without runtime LLM calls |
-| [Open Weights LLM](https://lulu.moip.ai.kr/) | Experiment with open-weight language models |
+| [Open Weights LLM](https://open.moip.ai.kr/) | Experiment with open-weight language models |
 | [Idea Lab](https://idealab.moip.ai.kr/) | Explore ideas and AI tools for examination quality |
 | [Cafe-BARA](https://cafe-bara.inwardis.chatgpt.site/cafe-bara) | AI-assisted document editing, translation and everyday work |
 | [EQ Arcade](https://enter.moip.ai.kr/) | Game-based learning and examination knowledge |
