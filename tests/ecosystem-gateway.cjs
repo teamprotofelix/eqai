@@ -272,6 +272,7 @@ async function checkOffline(browser) {
             sessionStorage.setItem('eqai-test-seeded', '1');
             caches.open('eqai-shell-v10');
             caches.open('eqai-shell-v12');
+            caches.open('eqai-shell-v13');
         }
     );
     try {
@@ -279,7 +280,7 @@ async function checkOffline(browser) {
         await page.waitForFunction(async () => {
             if (!navigator.serviceWorker.controller) return false;
             const keys = await caches.keys();
-            return keys.includes('eqai-shell-v13') && !keys.includes('eqai-shell-v10') && !keys.includes('eqai-shell-v12');
+            return keys.includes('eqai-shell-v14') && !keys.includes('eqai-shell-v10') && !keys.includes('eqai-shell-v12') && !keys.includes('eqai-shell-v13');
         });
         await context.setOffline(true);
         const cachedPage = await page.reload({ waitUntil: 'domcontentloaded' });
@@ -288,6 +289,8 @@ async function checkOffline(browser) {
         await page.waitForFunction(() => document.querySelector('.ecosystem-map')?.dataset.initialized === 'true');
         assert.notEqual(await page.locator('.ecosystem-node').first().evaluate(node => getComputedStyle(node).position), 'static');
         assert.equal(await page.locator('.service-card').count(), 27);
+        assert.equal(await page.locator('#card-cases').getAttribute('href'), 'https://consultation.moip.ai.kr/');
+        assert.equal(await page.locator('#card-openmodel').getAttribute('href'), 'https://open.moip.ai.kr/');
         const cachedDeepLink = await page.goto(sectionUrl('lang=en', 'ecosystem'), { waitUntil: 'domcontentloaded' });
         assert.equal(cachedDeepLink.fromServiceWorker(), true);
         assert.equal(await page.locator('#ecosystem-title').innerText(), 'EQAI ECOSYSTEM');
